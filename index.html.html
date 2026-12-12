@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SniperBuscas | Consulta de Dados Avançada</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; background-color: #0f172a; color: #f8fafc; }
+        .glass { background: rgba(30, 41, 59, 0.7); backdrop-filter: blur(12px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .gradient-text { background: linear-gradient(90deg, #38bdf8, #818cf8); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .loader { border-top-color: #38bdf8; animation: spin 1s linear infinite; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+    <!-- Navbar -->
+    <nav class="p-4 glass sticky top-0 z-50 flex justify-between items-center px-6 md:px-12">
+        <div class="flex items-center gap-2">
+            <i data-lucide="shield-check" class="text-sky-400 w-8 h-8"></i>
+            <span class="text-xl font-bold tracking-tight">SNIPER<span class="text-sky-400">BUSCAS</span></span>
+        </div>
+        <div class="hidden md:flex gap-6 text-sm font-medium text-slate-400">
+            <a href="#" class="hover:text-white transition">Início</a>
+            <a href="#" class="hover:text-white transition">Planos</a>
+            <a href="#" class="hover:text-white transition">Suporte</a>
+        </div>
+        <button class="bg-sky-500 hover:bg-sky-600 text-white px-4 py-2 rounded-lg text-sm font-semibold transition shadow-lg shadow-sky-500/20">
+            Minha Conta
+        </button>
+    </nav>
+
+    <!-- Hero Section -->
+    <main class="flex-grow container mx-auto px-4 py-12 md:py-20 text-center">
+        <h1 class="text-4xl md:text-6xl font-extrabold mb-6 leading-tight">
+            Consultas de Dados <br><span class="gradient-text">em Tempo Real</span>
+        </h1>
+        <p class="text-slate-400 text-lg mb-12 max-w-2xl mx-auto">
+            Acesse informações precisas de pessoas, veículos e empresas com a maior base de dados do Brasil. Rápido, seguro e discreto.
+        </p>
+
+        <!-- Search Box -->
+        <div class="max-w-3xl mx-auto glass p-2 rounded-2xl shadow-2xl flex flex-col md:flex-row gap-2">
+            <div class="flex-grow relative">
+                <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 w-5 h-5"></i>
+                <input id="searchInput" type="text" placeholder="Digite CPF, CNPJ ou Placa do Veículo..." 
+                    class="w-full pl-12 pr-4 py-4 bg-slate-800/50 border border-slate-700 rounded-xl focus:outline-none focus:ring-2 focus:ring-sky-500 transition text-white placeholder-slate-500">
+            </div>
+            <button onclick="executarBusca()" class="bg-sky-500 hover:bg-sky-600 text-white px-8 py-4 rounded-xl font-bold transition flex items-center justify-center gap-2">
+                <span>Consultar</span>
+                <i data-lucide="arrow-right" class="w-5 h-5"></i>
+            </button>
+        </div>
+
+        <!-- Quick Options -->
+        <div class="mt-8 flex flex-wrap justify-center gap-4">
+            <button onclick="setSearch('CPF')" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-full border border-slate-700 text-slate-300 transition"># CPF</button>
+            <button onclick="setSearch('Placa')" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-full border border-slate-700 text-slate-300 transition"># Placa</button>
+            <button onclick="setSearch('CNPJ')" class="text-xs bg-slate-800 hover:bg-slate-700 px-3 py-1 rounded-full border border-slate-700 text-slate-300 transition"># CNPJ</button>
+        </div>
+    </main>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-[60] hidden flex-col items-center justify-center">
+        <div class="loader w-12 h-12 border-4 border-slate-700 rounded-full mb-4"></div>
+        <p class="text-sky-400 font-medium animate-pulse">Acessando base de dados governamental...</p>
+    </div>
+
+    <!-- Results Modal -->
+    <div id="resultsModal" class="fixed inset-0 bg-slate-950/90 z-[70] hidden items-center justify-center p-4">
+        <div class="glass w-full max-w-2xl rounded-3xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-300">
+            <div class="p-6 border-b border-slate-700 flex justify-between items-center bg-slate-800/50">
+                <h3 class="text-xl font-bold flex items-center gap-2">
+                    <i data-lucide="file-text" class="text-sky-400"></i> Resultado da Consulta
+                </h3>
+                <button onclick="fecharModal()" class="text-slate-400 hover:text-white transition">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            <div id="modalContent" class="p-6 space-y-6 max-h-[70vh] overflow-y-auto">
+                <!-- Content injected by JS -->
+            </div>
+            <div class="p-6 bg-slate-800/30 border-t border-slate-700 flex justify-end">
+                <button onclick="fecharModal()" class="px-6 py-2 rounded-lg bg-slate-700 hover:bg-slate-600 transition font-semibold">Fechar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="p-8 text-center text-slate-500 text-sm border-t border-slate-800 glass">
+        &copy; 2026 SniperBuscas - Sistema de Inteligência de Dados. Todos os direitos reservados.
+    </footer>
+
+    <script>
+        // Inicializa ícones do Lucide
+        lucide.createIcons();
+
+        function setSearch(type) {
+            document.getElementById('searchInput').value = type + ': ';
+            document.getElementById('searchInput').focus();
+        }
+
+        function executarBusca() {
+            const input = document.getElementById('searchInput').value;
+            if (!input) return alert('Por favor, digite um termo de busca.');
+
+            const overlay = document.getElementById('loadingOverlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+
+            // Simula tempo de resposta do servidor
+            setTimeout(() => {
+                overlay.classList.add('hidden');
+                overlay.classList.remove('flex');
+                mostrarResultados(input);
+            }, 2500);
+        }
+
+        function mostrarResultados(termo) {
+            const modal = document.getElementById('resultsModal');
+            const content = document.getElementById('modalContent');
+            
+            // Mock de dados baseado no termo
+            const dados = {
+                nome: "João da Silva Sauro",
+                documento: termo,
+                status: "Ativo",
+                endereco: "Rua das Flores, 123 - São Paulo, SP",
+                telefone: "(11) 98877-6655",
+                email: "joao.silva@email.com",
+                observacao: "Nenhum apontamento restritivo encontrado."
+            };
+
+            content.innerHTML = `
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                        <span class="text-xs text-slate-500 uppercase font-bold">Nome Completo</span>
+                        <p class="text-lg font-semibold">${dados.nome}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                        <span class="text-xs text-slate-500 uppercase font-bold">Documento</span>
+                        <p class="text-lg font-semibold">${dados.documento}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                        <span class="text-xs text-slate-500 uppercase font-bold">Status</span>
+                        <p class="text-lg font-semibold text-green-400">${dados.status}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700">
+                        <span class="text-xs text-slate-500 uppercase font-bold">Telefone</span>
+                        <p class="text-lg font-semibold">${dados.telefone}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700 md:col-span-2">
+                        <span class="text-xs text-slate-500 uppercase font-bold">Endereço Registrado</span>
+                        <p class="text-lg font-semibold">${dados.endereco}</p>
+                    </div>
+                    <div class="p-4 rounded-xl bg-slate-800/50 border border-slate-700 md:col-span-2">
+                        <span class="text-xs text-slate-500 uppercase font-bold">Observações do Sistema</span>
+                        <p class="text-sm text-slate-300">${dados.observacao}</p>
+                    </div>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function fecharModal() {
+            const modal = document.getElementById('resultsModal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    </script>
+</body>
+</html>
