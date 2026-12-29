@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://shinoia.github.io/Lugar-comum-bar/sitemap.xml
