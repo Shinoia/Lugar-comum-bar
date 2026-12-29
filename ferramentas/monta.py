@@ -24,7 +24,7 @@ def le(f):
         assert 'CONFIRMADO' not in ''.join(map(str,d.values())),d
         d['q']=d['q'].strip();d['id']=slug(d['s']);o.append(d)
     return o
-FM,RS=le('familia-moradia'),le('resto')
+FM,RS=le('familia-moradia'),EXTRA+le('resto')
 viol=[d for d in FM if d['n'] in(38,39,40,10)]
 g=lambda n:[d for d in RS if d['g'].startswith(n)]
 T=[ # pasta, título, resumo no início, chamada, itens
