@@ -4,7 +4,7 @@ import csv,json,os,re,sys,html,unicodedata,shutil
 sys.dont_write_bytecode=True
 A=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(A);sys.path.insert(0,A)
 from conteudo import *
-V='0003';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='29/12/2026'
+V='0004';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='29/12/2026'
 e=html.escape
 def slug(s):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()).strip('-')
 def local(s):
@@ -13,6 +13,7 @@ def local(s):
     s=s.replace(' (MUDA POR LOCAL)',' (muda conforme o lugar)').replace('; MUDA POR LOCAL',' (muda conforme o lugar)').replace(', MUDA POR LOCAL',' (muda conforme o lugar)').replace('MUDA POR LOCAL','muda conforme o lugar')
     s=s.replace('CEJUSC do fórum','centro de acordos do fórum (CEJUSC)')
     return s
+usou=set()
 def le(f):
     o=[]
     for i,x in enumerate(csv.reader(open(f'{A}/dados/{f}.csv',encoding='utf-8-sig'),delimiter=';')):
@@ -20,12 +21,14 @@ def le(f):
         c=CORR.get((f,i),{})
         if c is None:continue
         d=dict(n=i,g=x[0],s=x[1],q=x[2],r=x[3],c=x[4],p=x[5],d=x[6],o=x[7],a=x[8],l=x[9],u=x[10]);d.update(c)
+        c2=dict(CORR2.get(d['q'].strip(),{}));usou.add(d['q'].strip());soma=c2.pop('+','');d.update(c2);d['r']=(d['r']+' '+soma).strip()
         for k in 'rcpdol':d[k]=local(d[k])
         assert 'CONFIRMADO' not in ''.join(map(str,d.values())),d
         d['u']=d['u'].split('?utm')[0].replace('http://','https://')
         d['q']=d['q'].strip();d['id']=slug(d['s']);o.append(d)
     return o
 FM,RS=le('familia-moradia'),EXTRA+le('resto');P6=le('parte6')
+falta=set(CORR2)-usou-{d['q'] for d in EXTRA};assert not falta,falta
 viol=VIOL+[d for d in FM if d['n'] in(38,39,40,10)]
 g=lambda n:[d for d in RS+P6 if d['g'].startswith(n)]
 T=[ # pasta, título, resumo no início, chamada, itens

@@ -96,7 +96,7 @@ CASA=[
 ('Pela associação de moradores (Entidades)','Associações e cooperativas aprovadas pelo Ministério das Cidades juntam as famílias e organizam a obra. Antes de se associar, confirme no Ministério se a entidade está habilitada.'),
 ('Casa na zona rural','Para agricultor familiar, trabalhador rural e povos tradicionais. A ajuda para construir ou reformar cobre quase tudo para a menor renda. Procure a prefeitura, o sindicato rural ou uma entidade habilitada.'),
 ('Usar o FGTS','Serve para a entrada, para diminuir a dívida ou para pagar parte das parcelas. Em regra é preciso ter 3 anos de FGTS somados, não ter outro financiamento de casa e não ter imóvel na cidade onde mora ou trabalha.'),
-('Pagar metade do cartório','Na primeira casa comprada com financiamento da habitação, a lei manda cobrar metade das taxas do cartório. Está no artigo 290 da Lei 6.015/1973. Peça o desconto por escrito.'),
+('Pagar metade do cartório','Na primeira casa para morar, comprada com financiamento do Sistema Financeiro da Habitação (SFH), a lei manda cobrar metade das taxas do cartório. Está no artigo 290 da Lei 6.015/1973. Peça o desconto por escrito.'),
 ('Quem não pode usar','Quem já tem imóvel, quem tem outro financiamento de casa em aberto, quem já recebeu casa de programa do governo e quem ganha acima do limite. Há exceções; pergunte no banco ou na prefeitura.'),
 ('E se a parcela atrasar','Fale com o banco antes de vencer. Com o atraso, o cartório avisa e dá 15 dias para pagar; depois a casa pode ir a leilão. Dá para renegociar e, em alguns casos, usar o FGTS.'),
 ]
@@ -171,3 +171,58 @@ _v(952,'casal de homens e mulher trans','A Lei Maria da Penha vale para casal de
 _v(953,'idoso agredido pela familia','Meu filho me agride ou pega meu dinheiro, o que eu faço?','Se há perigo agora, ligue 190. Bater, humilhar, abandonar ou ficar com o dinheiro da pessoa idosa é crime, mesmo quando é filho ou neto. Você, um vizinho ou um parente pode denunciar no Disque 100, sem dizer o nome. O juiz pode afastar o agressor de casa.','Pessoa com 60 anos ou mais','Denuncie assim que souber','Fotos, extrato do banco, nome de quem viu e endereço','Disque 100, delegacia, Ministério Público e Defensoria Pública','nao','Estatuto da Pessoa Idosa, arts. 4º, 43 a 45 e 99 a 102','https://www.planalto.gov.br/ccivil_03/leis/2003/l10.741.htm','idoso idosa pai mae avo filha neto agrediu agride agressao bate violencia aposentadoria cartao roubo'),
 _v(954,'violencia sexual','Sofri abuso sexual, onde peço ajuda?','A culpa não é sua. Procure um hospital ou pronto-socorro o quanto antes, de preferência em até 72 horas: há remédios contra infecções e para evitar gravidez. O SUS atende na hora, de graça e sem exigir boletim. Vale para mulher, homem e criança, também quando quem fez é marido ou parente.','Qualquer pessoa que passou por ato sexual sem querer','Atendimento de saúde: de preferência em até 72 horas. Mesmo depois disso, procure ajuda','Se der, guarde a roupa em saco de papel. Não precisa levar nada para ser atendido','Hospital do SUS; 190 em perigo; 180 para mulher; Disque 100 para criança','nao','Lei 12.845/2013, que obriga o atendimento no SUS','https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2013/lei/l12845.htm','estupro estuprada estuprado abusou abusada abusado abuso forcou estuprou assedio tocou'),
 ]
+
+# Revisão "advogado do contra" (ordem 90 da Luna), conferida em 29/12/2026. Chave = pergunta. '+' soma ao fim da resposta.
+CORR2={
+'Como peço pensão pro meu filho?':{},
+'A união estável acabou, como ficam bens e pensão?':{'p':'Peça a partilha logo que puder; não deixe para depois'},
+'Quero adotar, por onde começo?':{'p':'O tempo de espera muda conforme a cidade e o perfil da criança'},
+'Estou grávida e não posso criar, posso entregar para adoção?':{'p':'Dá para desistir até a audiência e, depois dela, em até 10 dias da decisão do juiz'},
+'O que é pedágio na aposentadoria?':{'r':'É tempo a mais que algumas pessoas precisam cumprir. Pedágio de 50%: só para quem, em novembro de 2019, estava a até 2 anos de completar o tempo. Pedágio de 100%: cumprir o dobro do que faltava e ter pelo menos 57 anos, se mulher, ou 60, se homem.','l':'EC 103/2019, arts. 17 e 20'},
+'Tenho deficiência, posso aposentar antes?':{'r':'Pode. O tempo de contribuição é menor conforme o grau. Grave: 20 anos para mulher e 25 para homem. Moderada: 24 e 29. Leve: 28 e 33. Também dá para se aposentar por idade, aos 55 (mulher) e 60 (homem), com 15 anos de contribuição como pessoa com deficiência. Quem decide o grau é a perícia do INSS.'},
+'Posso guardar documento para o juiz?':{'r':'Não guarde. Desde dezembro de 2026, documento ou fato decisivo que o INSS não analisou faz o processo parar na hora, por até 60 dias, para o INSS examinar. Entregue tudo já no pedido ao INSS e guarde o protocolo.'},
+'Minha escala é 6x1, isso ainda pode?':{'+':'Há exceções: categorias com acordo coletivo ou lei própria, contratos com o governo (prazo maior) e quem tem diploma e salário muito alto.'},
+'Faço hora extra e não recebo':{'+':'Algumas categorias têm regra própria; confirme no sindicato.'},
+'Sou doméstica, quais meus direitos?':{'+':'A mudança para 42 horas é nova e a lei das domésticas ainda fala em 44: confirme no sindicato.'},
+'Fui demitido, o que recebo?':{'+':'O aviso prévio é de 30 dias, mais 3 dias por ano trabalhado, até 90.'},
+'Trabalhei um ano e não tirei férias':{'+':'Mais de 5 faltas sem justificativa no ano diminuem os dias.'},
+'Sofri acidente no trabalho, e agora?':{'r':'A empresa deve emitir a CAT (comunicação do acidente) até o dia útil seguinte. Se ela não emitir, você, o sindicato ou o médico podem. Afastado por mais de 15 dias, você recebe do INSS. Quando esse benefício acaba, tem 12 meses de estabilidade no emprego. Se a empresa teve culpa, pode haver indenização.'},
+'A empresa me obriga a ser MEI':{'r':'MEI é para quem trabalha por conta própria. Se a empresa fixa horário, dá ordens e você só trabalha para ela, pode ser emprego disfarçado e você pode pedir carteira e direitos. MEI de verdade manda no próprio trabalho e paga a guia DAS todo mês.'},
+'Os juros do cartão estão absurdos':{'r':'No rotativo e no parcelamento da fatura há um teto: juros e encargos não podem passar do valor da dívida original. Quem devia R$ 500 não pode dever mais de R$ 1.000. Peça a planilha da dívida e, se passou, reclame no banco, no consumidor.gov.br e no Procon.','c':'Dívida do cartão feita desde janeiro de 2024','p':'Reclame assim que notar','l':'Lei 14.690/2023, art. 28','u':'https://www.planalto.gov.br/ccivil_03/_ato2023-2026/2023/lei/l14690.htm'},
+'Cortaram minha luz ou água':{'l':'Lei 14.015/2020 e Código de Defesa do Consumidor, art. 22','u':'https://www.planalto.gov.br/ccivil_03/_ato2019-2022/2020/lei/l14015.htm'},
+'Devo DAS antigo do MEI, vou ter que pagar?':{'+':'Se você discute essa dívida na Justiça, não é automático: precisa desistir da ação e pedir.'},
+'Pagando DAS, tenho direito a quê no INSS?':{'+':'Só com o DAS não há aposentadoria por tempo de contribuição: para isso é preciso pagar um complemento.'},
+'Sou MEI e tenho empregado, muda a jornada?':{'r':'Muda. O limite de 42 horas e os dois descansos valem também para o empregado do MEI, sem cortar salário. A Constituição permite que uma lei crie um período de adaptação para MEI e pequena empresa. Enquanto essa lei não sair, vale a regra geral.'},
+'Preciso de remédio caro e não tenho dinheiro':{'+':'Na Justiça, em regra, o remédio precisa ter registro na Anvisa e prova de que funciona para o seu caso.'},
+'O plano negou meu tratamento':{'l':'Lei 9.656/1998, arts. 10 e 35-C, e Lei 14.454/2022','+':'Fora do rol, é preciso mostrar que o tratamento tem comprovação científica.'},
+'Quantos dias o pai pode ficar em casa?':{'r':'Até o fim de 2026 são 5 dias. A partir de janeiro de 2027 são 10 dias; em 2028, 15. Em 2029 serão 20, se o governo cumprir a meta das contas públicas. Criança com deficiência aumenta o período em um terço. Empresa do programa Empresa Cidadã dá mais 15 dias.','l':'Lei 15.371/2026, arts. 9º a 12'},
+'Pai pode ser demitido na licença?':{'+':'Se demitirem depois do aviso, para impedir a licença, o período é pago em dobro. Se o parto adiantar, avise assim que puder.'},
+'Criança tem prioridade nos serviços?':{'r':'Criança e adolescente têm prioridade em saúde, educação e assistência, conforme a urgência. Isso não garante passar na frente em toda fila comum. Se negarem atendimento, procure o Conselho Tutelar ou a Defensoria.'},
+'Como tiro ou regularizo o título?':{'c':'A partir de 16 anos. O voto é obrigatório dos 18 aos 70; para quem não lê nem escreve, é opcional','l':'Constituição, art. 14, e Código Eleitoral, arts. 7º e 42'},
+'Perdi minha certidão, quanto custa a segunda via?':{'r':'A segunda via é paga, e o valor muda conforme o estado. Quem é pobre não paga: basta assinar uma declaração de pobreza no cartório. O pedido pode ser feito no cartório ou pela internet.'},
+'Chegou multa e não era eu dirigindo':{'p':'Indique quem dirigia em até 30 dias da notificação. A defesa tem prazo na própria carta'},
+'Vão suspender minha CNH por pontos':{'r':'O limite em 12 meses é de 40 pontos sem multa gravíssima, 30 com uma e 20 com duas ou mais. Quem trabalha dirigindo tem limite de 40. O Detran abre processo e você pode se defender em cada etapa. A suspensão vai de 6 meses a 1 ano; se repetir em 12 meses, de 8 meses a 2 anos.','c':'Quem passou do limite de pontos em 12 meses','l':'Código de Trânsito Brasileiro, art. 261'},
+'Não tenho dinheiro para custas do processo':{'r':'Você pode pedir gratuidade de justiça declarando que não consegue pagar sem prejudicar o sustento. Ela cobre taxas e perícia. Se perder, a cobrança dos honorários do outro lado fica parada por até 5 anos e só volta se a sua situação melhorar. O juiz pode pedir comprovantes.'},
+'Tenho direito a pensão por morte?':{'+':'Para marido, esposa ou companheiro, o tempo varia: pode ser só 4 meses, alguns anos ou a vida toda, conforme a idade e o tempo de união e de contribuição.'},
+'Não me contrataram por discriminação':{},
+'Fui barrado ou mal atendido por discriminação':{},
+}
+# benefícios: id -> {posição do campo: texto}; 2=o que é, 3=quem, 4=onde, 6=atenção, 7=link, 8=lei
+BEN2={
+'luz':{3:'Família no Cadastro Único com renda de até meio salário mínimo por pessoa, ou quem recebe BPC. Quem usa aparelho de saúde ligado na tomada entra com renda da família de até 3 salários mínimos.'},
+'luz2':{2:'A conta fica livre de uma cobrança do setor elétrico (CDE) nos primeiros 120 kWh do mês. O desconto é menor que o da Tarifa Social.'},
+'agua':{4:'Deve entrar sozinho pelo Cadastro Único. Se não apareceu na conta, procure a companhia de água.'},
+'seguro':{3:'Quem tinha carteira assinada, foi demitido sem justa causa e está sem outra renda. Primeiro pedido: 12 meses de trabalho nos últimos 18. Segundo: 9 nos últimos 12. Depois: 6 meses seguidos.',4:'Aplicativo Carteira de Trabalho Digital, do 7º ao 120º dia depois da demissão. Doméstico: do 7º ao 90º dia.'},
+'morte':{2:'Renda para a família de quem contribuía para o INSS ou já era aposentado. Para marido, esposa ou companheiro, pode durar 4 meses, alguns anos ou a vida toda, conforme a idade e o tempo de união e de contribuição.'},
+'inclusao':{3:'Pessoa com deficiência moderada ou grave que recebe BPC, ou recebeu nos últimos 5 anos, e ganha até 2 salários mínimos.'},
+'enem':{3:'Quem está no 3º ano em escola pública, quem fez todo o ensino médio em escola pública com renda de até 1,5 salário mínimo por pessoa, e quem é do Cadastro Único.'},
+'prouni':{3:'Quem fez o ENEM com média de 450 ou mais e redação acima de zero, não tem diploma e tem renda de até 1,5 salário mínimo por pessoa (bolsa inteira) ou até 3 (meia bolsa). Há regra sobre a escola onde estudou.'},
+'fies':{3:'Quem fez o ENEM com média de 450 ou mais e redação acima de zero, com renda de até 3 salários mínimos por pessoa. Renda menor tem vaga reservada no Fies Social.'},
+'carropcd':{6:'Há limite de preço do carro, e vender antes do prazo pode trazer o imposto de volta. Confira a regra do ano antes de comprar.'},
+'cnh':{8:'Lei 15.153/2025 e regra de cada estado'},
+}
+BEN=[tuple(BEN2.get(b[0],{}).get(i,x) for i,x in enumerate(b)) for b in BEN]
+_ce=('CE','Ceará','sim','Entrada Moradia Ceará','Ajuda de R$ 20 mil na entrada. Soma com o Minha Casa Minha Vida.','Renda dentro das faixas 1 e 2 do Minha Casa Minha Vida e nenhum imóvel. O limite de renda já mudou mais de uma vez; confirme no site.','Cadastro no site do programa, da Secretaria das Cidades.','https://www.entradamoradia.ce.gov.br')
+UF=[_ce if u[0]=='CE' else u for u in UF]
+for _d in EXTRA:
+    _c=dict(CORR2.get(_d['q'],{}));_s=_c.pop('+','');_d.update(_c);_d['r']=(_d['r']+' '+_s).strip()
