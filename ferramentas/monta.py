@@ -4,7 +4,7 @@ import csv,json,os,re,sys,html,unicodedata,shutil
 sys.dont_write_bytecode=True
 A=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(A);sys.path.insert(0,A)
 from conteudo import *
-V='0002';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='29/12/2026'
+V='0003';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='29/12/2026'
 e=html.escape
 def slug(s):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()).strip('-')
 def local(s):
@@ -26,11 +26,11 @@ def le(f):
         d['q']=d['q'].strip();d['id']=slug(d['s']);o.append(d)
     return o
 FM,RS=le('familia-moradia'),EXTRA+le('resto');P6=le('parte6')
-viol=[d for d in FM if d['n'] in(38,39,40,10)]
+viol=VIOL+[d for d in FM if d['n'] in(38,39,40,10)]
 g=lambda n:[d for d in RS+P6 if d['g'].startswith(n)]
 T=[ # pasta, título, resumo no início, chamada, itens
 ('familia','Família','Pensão, guarda, divórcio, herança, adoção','Pensão, guarda, separação, herança e cuidado com quem envelhece.',[d for d in FM if d['g']=='Família' and d['n'] not in(38,39,40)]),
-('violencia','Violência em casa','Pedir proteção, denunciar, sair com segurança','Você não tem culpa e não precisa resolver sozinha.',viol),
+('violencia','Violência em casa','Pedir proteção, denunciar, sair com segurança','Você não tem culpa e não precisa resolver sem ajuda. Vale para mulher, homem, criança e idoso.',viol),
 ('moradia','Moradia','Aluguel, despejo, usucapião, escritura, condomínio','Para quem aluga, para quem é dono e para quem mora há anos sem papel.',[d for d in FM if d['g']=='Moradia']),
 ('vizinhos','Vizinhos','Barulho, muro, infiltração, árvore, obra','O que cada lado pode exigir e o que é melhor combinar.',[d for d in FM if d['g']=='Vizinhos']),
 ('aposentadoria','Aposentadoria e INSS','Idade, pontos, roça, pedido negado, perícia','Quando pedir, como provar e o que fazer se negarem.',g('Aposentado')),
@@ -100,13 +100,13 @@ for pasta,tit,sub,ch,itens in T:
     c=f'<h1>{tit}</h1><p>{ch}</p>'
     ex=''
     if pasta=='violencia':
-        c+='<div class="perigo"><h2 style="margin-top:0">Está em perigo agora? Ligue 190.</h2><p><a href="tel:190">190 – Polícia</a>. Vale também para quem ouve ou vê a agressão.</p><p><a href="tel:180">180 – Central da Mulher</a>, de graça, 24 horas, todos os dias. Você pode ligar sem dizer o nome.</p><p style="margin:0"><a href="tel:100">100 – Direitos Humanos</a>, para violência contra criança, idoso ou pessoa com deficiência.</p></div><p>O botão <b>Sair rápido</b> fecha esta página e abre o Google. Se alguém mexe no seu celular, apague também o histórico.</p>'
+        c+='<div class="perigo"><h2 style="margin-top:0">Está em perigo agora? Ligue 190.</h2><p><a href="tel:190">190 – Polícia</a>. Vale também para quem ouve ou vê a agressão.</p><p><a href="tel:180">180 – Central da Mulher</a>, de graça, 24 horas, todos os dias. Você pode ligar sem dizer o nome. Também atende no <a href="https://wa.me/556196100180" rel="noopener">WhatsApp (61) 9610-0180</a>.</p><p style="margin:0"><a href="tel:100">100 – Direitos Humanos</a>, para violência contra criança, idoso ou pessoa com deficiência.</p></div><p>O botão <b>Sair rápido</b> fecha esta página e abre o Google. Se alguém mexe no seu celular, apague também o histórico.</p>'
         ex='<button type="button" id="sair" class="botao sair">Sair rápido</button>\n'
     if pasta=='moradia':c+='<p>Quer comprar? Veja <a href="../casa-propria/">Casa própria: Minha Casa Minha Vida e ajuda do seu estado</a>.</p>'
     if pasta=='trabalho':c+='<p>Trabalha por aplicativo? As regras estão em discussão no Congresso e no Supremo. Por enquanto, preferimos não dar uma resposta que pode mudar logo.</p>'
     c+='<h2>Toque na sua dúvida</h2>'+''.join(map(item,itens))
     grava(f'{pasta}/index.html',pagina(pasta,tit,f'{sub}. {len(itens)} dúvidas respondidas em palavras simples, com a lei e onde resolver de graça.',c,ex))
-    for d in itens:B.append(dict(p=d['q'],g=tit,u=f'{pasta}/#{d["id"]}',x=d['s']+' '+d['r']))
+    for d in itens:B.append(dict(p=d['q'],g=tit,u=f'{pasta}/#{d["id"]}',x=d['s']+' '+d['r']+' '+d.get('k','')))
 # benefícios
 def ben(b):
     k,n,o,q,on,dc,at,u,l=b
