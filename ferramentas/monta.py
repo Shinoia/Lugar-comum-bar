@@ -4,13 +4,13 @@ import csv,json,os,re,sys,html,unicodedata,shutil
 sys.dont_write_bytecode=True
 A=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(A);sys.path.insert(0,A)
 from conteudo import *
-V='0001';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='29/12/2026'
+V='0002';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='29/12/2026'
 e=html.escape
 def slug(s):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()).strip('-')
 def local(s):
     s=s.replace(' (MUDA POR LOCAL o critério de renda)','. O limite de renda para ser atendido muda de um estado para outro')
     s=re.sub(r'\(MUDA POR LOCAL ([^)]*)\)',r'(muda conforme o lugar: \1)',s)
-    s=s.replace(' (MUDA POR LOCAL)',' (muda conforme o lugar)').replace(', MUDA POR LOCAL',' (muda conforme o lugar)').replace('MUDA POR LOCAL','muda conforme o lugar')
+    s=s.replace(' (MUDA POR LOCAL)',' (muda conforme o lugar)').replace('; MUDA POR LOCAL',' (muda conforme o lugar)').replace(', MUDA POR LOCAL',' (muda conforme o lugar)').replace('MUDA POR LOCAL','muda conforme o lugar')
     s=s.replace('CEJUSC do fórum','centro de acordos do fórum (CEJUSC)')
     return s
 def le(f):
@@ -22,24 +22,31 @@ def le(f):
         d=dict(n=i,g=x[0],s=x[1],q=x[2],r=x[3],c=x[4],p=x[5],d=x[6],o=x[7],a=x[8],l=x[9],u=x[10]);d.update(c)
         for k in 'rcpdol':d[k]=local(d[k])
         assert 'CONFIRMADO' not in ''.join(map(str,d.values())),d
+        d['u']=d['u'].split('?utm')[0].replace('http://','https://')
         d['q']=d['q'].strip();d['id']=slug(d['s']);o.append(d)
     return o
-FM,RS=le('familia-moradia'),EXTRA+le('resto')
+FM,RS=le('familia-moradia'),EXTRA+le('resto');P6=le('parte6')
 viol=[d for d in FM if d['n'] in(38,39,40,10)]
-g=lambda n:[d for d in RS if d['g'].startswith(n)]
+g=lambda n:[d for d in RS+P6 if d['g'].startswith(n)]
 T=[ # pasta, título, resumo no início, chamada, itens
 ('familia','Família','Pensão, guarda, divórcio, herança, adoção','Pensão, guarda, separação, herança e cuidado com quem envelhece.',[d for d in FM if d['g']=='Família' and d['n'] not in(38,39,40)]),
 ('violencia','Violência em casa','Pedir proteção, denunciar, sair com segurança','Você não tem culpa e não precisa resolver sozinha.',viol),
 ('moradia','Moradia','Aluguel, despejo, usucapião, escritura, condomínio','Para quem aluga, para quem é dono e para quem mora há anos sem papel.',[d for d in FM if d['g']=='Moradia']),
 ('vizinhos','Vizinhos','Barulho, muro, infiltração, árvore, obra','O que cada lado pode exigir e o que é melhor combinar.',[d for d in FM if d['g']=='Vizinhos']),
+('aposentadoria','Aposentadoria e INSS','Idade, pontos, roça, pedido negado, perícia','Quando pedir, como provar e o que fazer se negarem.',g('Aposentado')),
 ('trabalho','Trabalho','Demissão, férias, hora extra, sem carteira','O que a empresa deve pagar e o prazo para cobrar.',g('Trabalho')),
-('dividas-e-compras','Dívidas e compras','Nome sujo, cobrança, golpe do Pix, troca, luz cortada','Dívida, banco, loja, companhia de luz, plano de saúde e viagem.',g('Consumo')),
+('dividas-e-compras','Dívidas e compras','Nome sujo, cobrança, golpe do Pix, troca, luz cortada','Dívida, banco, loja, companhia de luz, plano de saúde e viagem.',g('Consumo')+g('Telefone')),
+('mei','MEI e autônomo','Dívida, perdão, direitos no INSS','Dívida do MEI, direitos e empregado.',g('MEI')),
 ('saude','Saúde','SUS, remédio caro, fila, acompanhante','O que pedir no SUS e no hospital.',g('Saúde')),
+('mae-e-bebe','Mãe, pai e bebê','Licença, amamentação, parto, consultas','Direitos na gravidez, no parto e na volta ao trabalho.',g('Mãe')),
+('autismo','Autismo','Diagnóstico, carteirinha, escola, terapia','Para crianças e adultos.',g('Autismo')),
 ('escola','Escola','Creche, matrícula, inclusão, bullying','Vaga, transporte, inclusão e respeito na escola.',g('Escola')),
 ('prioridade','Idoso, deficiência e gestante','Fila, ônibus, vaga e atendimento','Quem passa na frente e quem viaja de graça.',g('Idoso')),
+('jovem','Primeiro emprego','Aprendiz, estágio, bolsa','Para quem está começando a trabalhar.',g('Jovem')),
 ('documentos','Documentos','Certidão, identidade, CPF, título','O que é de graça e onde tirar.',g('Documentos')),
 ('transito','Trânsito','Multa, batida, venda de carro, CNH','Recorrer, transferir e se defender.',g('Trânsito')),
 ('policia-e-justica','Polícia e Justiça','Boletim, abordagem, intimação, Defensoria','Como ser ouvido e como se defender sem pagar advogado.',g('Polícia')),
+('imigrante','Imigrante no Brasil','SUS, escola, trabalho','O que a lei brasileira garante a quem veio de outro país.',g('Imigrante')),
 ('luto','Quando alguém morre','Certidão, enterro, pensão, dívidas','O que resolver, com calma, uma coisa de cada vez.',g('Morte')),
 ('discriminacao','Racismo e discriminação','Denunciar e guardar provas','É crime. Veja como denunciar.',g('Racismo')),
 ('animais','Animais','Maus-tratos, separação, condomínio, mordida','Direitos e deveres de quem tem animal.',g('Animais')),
@@ -113,7 +120,7 @@ c=f'''<h1>Benefícios que você pode ter</h1>
 <p>Responda e veja o que vale a pena pedir. Nada do que você marcar sai deste aparelho.</p>
 <form id="perguntas" hidden>
 <fieldset><legend>Qual é a sua idade?</legend>{radio('idade',[(1,'Até 14 anos'),(2,'De 15 a 29 anos'),(3,'De 30 a 59 anos'),(35,'De 60 a 64 anos'),(4,'65 anos ou mais')])}</fieldset>
-<fieldset><legend>Quanto entra por mês, por pessoa da casa?</legend><p>Some o que todos ganham e divida pelo número de pessoas da casa. O salário mínimo de 2026 é R$ 1.621.</p>{radio('renda',[(1,'Até R$ 218'),(2,'De R$ 218 a R$ 405 (até 1/4 do salário mínimo)'),(3,'De R$ 405 a R$ 810 (até meio salário mínimo)'),(4,'De R$ 810 a R$ 1.621 (até um salário mínimo)'),(5,'De um a três salários mínimos'),(6,'Mais de três salários mínimos')])}</fieldset>
+<fieldset><legend>Quanto entra por mês, por pessoa da casa?</legend><p>Some o que todos ganham e divida pelo número de pessoas da casa. O salário mínimo de 2027 é R$ 1.743.</p>{radio('renda',[(1,'Até R$ 218'),(2,'De R$ 218 a R$ 435 (até 1/4 do salário mínimo)'),(3,'De R$ 435 a R$ 871 (até meio salário mínimo)'),(4,'De R$ 871 a R$ 1.743 (até um salário mínimo)'),(5,'De um a três salários mínimos'),(6,'Mais de três salários mínimos')])}</fieldset>
 <fieldset><legend>O que combina com a sua casa?</legend><p>Marque tudo o que valer.</p>{''.join(f'<label class="op"><input type="checkbox" class="m" value="{v}"><span>{t}</span></label>' for v,t in CK)}</fieldset>
 <p id="erro" role="alert" class="aviso" hidden>Marque a idade e a renda para ver o resultado.</p>
 <button class="botao">Ver meus benefícios</button>
@@ -142,7 +149,7 @@ c=f'''<h1>Casa própria</h1>
 <tr><td>2</td><td>De R$ 3.200,01 a R$ 5.000</td><td>Desconto menor e juros baixos.</td></tr>
 <tr><td>3</td><td>De R$ 5.000,01 a R$ 9.600</td><td>Juros abaixo do mercado, sem desconto. Imóvel de até R$ 400 mil.</td></tr>
 <tr><td>4</td><td>De R$ 9.600,01 a R$ 13.000</td><td>Juros menores que os do mercado. Imóvel de até R$ 600 mil.</td></tr></table></div>
-<p style="margin-top:14px">Nas faixas 1 e 2, o valor máximo do imóvel depende da cidade. Em 17 de dezembro de 2026 foram aprovados limites maiores (até R$ 290 mil) e juros menores em parte das faixas 3 e 4, para 2027. Pergunte ao banco se já estão valendo. <a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida" rel="noopener">Site oficial do programa</a></p>
+<p style="margin-top:14px">Nas faixas 1 e 2, o valor máximo do imóvel depende da cidade. Em 17 de dezembro de 2026 foram aprovados limites maiores (até R$ 290 mil) e juros menores em parte das faixas 3 e 4, para 2027. Os juros novos valem a partir de 4 de janeiro de 2027. <a href="https://www.gov.br/cidades/pt-br/acesso-a-informacao/acoes-e-programas/habitacao/programa-minha-casa-minha-vida" rel="noopener">Site oficial do programa</a></p>
 <h2>Jeitos de usar o programa</h2>
 {''.join(f'<details id="{slug(q)}"><summary>{q}</summary><div class="resp"><p>{r}</p></div></details>' for q,r in CASA)}
 <h2>O caminho da compra</h2>
