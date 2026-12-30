@@ -4,7 +4,7 @@ import csv,json,os,re,sys,html,unicodedata,shutil
 sys.dont_write_bytecode=True
 A=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(A);sys.path.insert(0,A)
 from conteudo import *
-V='0007';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='29/12/2026'
+V='0008';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='29/12/2026'
 e=html.escape
 def slug(s):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()).strip('-')
 def local(s):
@@ -129,6 +129,7 @@ c=f'''<h1>Benefícios que você pode ter</h1>
 <button class="botao">Ver meus benefícios</button>
 </form>
 <div class="aviso" style="margin-top:40px"><h3>O primeiro passo é o Cadastro Único</h3><p style="margin:0">Ele abre a porta para a maioria dos benefícios. Faça de graça no CRAS da sua cidade, com o documento de todos da casa, e atualize a cada 2 anos ou quando algo mudar. <a href="https://www.gov.br/mds/pt-br/acoes-e-programas/cadastro-unico" rel="noopener">Site oficial do Cadastro Único</a></p></div>
+<p><a class="botao claro" href="../estados/">Ver as ajudas do seu estado</a></p>
 <h2 id="tit" tabindex="-1">Todos os benefícios</h2><p id="sub"></p>
 <div id="lista">{''.join(map(ben,BEN))}</div>
 <p style="margin-top:18px"><button type="button" class="botao claro" id="todos" hidden>Ver todos os benefícios</button></p>'''
@@ -162,6 +163,24 @@ grava('casa-propria/index.html',pagina('casa-propria','Casa própria','Minha Cas
 B.append(dict(p='Minha Casa Minha Vida: qual é a minha faixa?',g='Casa própria',u='casa-propria/',x='mcmv comprar casa propria financiamento caixa primeiro imovel entrada subsidio apartamento'))
 B.append(dict(p='Ajuda do estado para dar a entrada na casa',g='Casa própria',u='casa-propria/',x='cheque moradia subsidio estadual entrada primeiro imovel comprar casa '+' '.join(x[1] for x in UF)))
 for q,r in CASA:B.append(dict(p=q,g='Casa própria',u='casa-propria/#'+slug(q),x=r))
+# programas de cada estado (ferramentas/dados/estados.txt)
+AJ=dict(dinheiro='Dinheiro',comida='Comida',gas='Gás',agua='Água',luz='Luz',passagem='Passagem',estudo='Estudo',cnh='Carteira de motorista')
+SIT={'A':'Dá para pedir ou usar agora, segundo a página oficial.','S':'Sem inscrição: o próprio governo escolhe quem entra.','E':'Entra quem a assistência social encaminha.','F':'Inscrição fechada quando olhamos.','N':'A página oficial não diz se está aberto agora. Pergunte antes de juntar os papéis.'}
+PE=[l.split('|') for l in open(f'{A}/dados/estados.txt',encoding='utf-8').read().strip().split('\n')];NUF={x[0]:x[1] for x in UF};assert {x[0] for x in PE}==set(NUF)
+def prog(x):
+    s,st,ct,n,da,q,co,l=x
+    return f'<div class="aviso"><h3>{AJ[ct]}: {e(n)}</h3><p>{e(da)}</p><p><b>Quem pode:</b> {e(q)}</p><p><b>Como fazer:</b> {e(co)}</p><p><b>Situação:</b> {SIT[st]}</p><p style="margin:0"><a href="{e(l)}" rel="noopener">Abrir a página oficial</a></p></div>'
+c=f'''<h1>Ajudas do seu estado</h1>
+<p>Dinheiro, comida, gás, passagem, estudo e carteira de motorista pagos pelo governo do estado, além do que vem de Brasília.</p>
+<p><label for="uf"><b>Escolha o estado</b></label><br><select id="uf"><option value="">Escolha aqui</option>{''.join(f'<option value="{k}">{v}</option>' for k,v in sorted(NUF.items(),key=lambda x:slug(x[1])))}</select></p>
+{''.join(f'<section data-uf="{k}"><h2>{v}</h2>'+''.join(prog(x) for x in PE if x[0]==k)+'<p>Estes são os que achamos em página oficial. Pode haver outros: pergunte no CRAS.</p></section>' for k,v in sorted(NUF.items(),key=lambda x:slug(x[1])))}
+<h2>Vale em todos os estados</h2>
+<p>Quem tem pouca renda e Cadastro Único tem desconto na conta de água e na de luz. Em regra, entra sozinho. <a href="../beneficios/">Veja todos os benefícios do governo federal</a>.</p>
+<div class="aviso"><h3>Cuidado com golpe</h3><p style="margin:0">Nenhum destes programas cobra para inscrever. Não faça Pix, não pague taxa e só use o site oficial.</p></div>
+<p>Páginas oficiais lidas em 30/12/2026. Valores, vagas e prazos mudam. Confirme antes de contar com a ajuda.</p>'''
+grava('estados/index.html',pagina('estados','Ajudas do seu estado',f'{len(PE)} ajudas dos governos dos 27 estados: dinheiro, comida, gás, passagem, estudo e CNH sem pagar. Quem pode e como pedir.',c))
+B.append(dict(p='Ajudas do governo do meu estado',g='Ajudas do estado',u='estados/',x='programa estadual auxilio cartao alimentacao comida vale gas passe livre bolsa estudo cnh social carteira de motorista gratis '+' '.join(NUF.values())))
+for k,v in NUF.items():B.append(dict(p=f'Ajudas do governo: {v}',g='Ajudas do estado',u='estados/',x=v+' '+' '.join(f'{x[3]} {AJ[x[2]]}: {x[4]}' for x in PE if x[0]==k)))
 # ajuda
 c='<h1>Onde ir e para quem ligar</h1><p>As ligações para estes números são gratuitas.</p><h2>Telefones</h2><ul class="fones">'+''.join(f'<li><a href="tel:{n}">{n}</a><span><b>{t}</b><br>{d}</span></li>' for n,t,d in FONES)+'</ul>'
 c+='<h2>Quem resolve o quê, sem cobrar</h2><dl class="resp">'+''.join(f'<dt><h3 style="margin-top:14px">{a}</h3></dt><dd>{b}</dd>' for a,b in LUGAR)+'</dl>'
@@ -182,14 +201,14 @@ c=f'''<section class="senha"><h1>O que está acontecendo com você?</h1>
 <p><a class="botao" href="beneficios/">Ver quais benefícios posso ter</a></p>
 <p>Bolsa Família, BPC, conta de luz mais barata, remédio de graça e outros {len(BEN)-4}. São poucas perguntas, sem CPF.</p>
 <h2 id="temas">Escolha o assunto</h2>
-<ul class="temas"><li><a href="casa-propria/"><b>Casa própria</b><span>Minha Casa Minha Vida e a ajuda do seu estado</span></a></li>{''.join(f'<li><a href="{t[0]}/"><b>{t[1]}</b><span>{t[2]}</span></a></li>' for t in T)}</ul>
+<ul class="temas"><li><a href="casa-propria/"><b>Casa própria</b><span>Minha Casa Minha Vida e a ajuda do seu estado</span></a></li><li><a href="estados/"><b>Ajudas do seu estado</b><span>Dinheiro, comida, gás, passagem, estudo e CNH</span></a></li>{''.join(f'<li><a href="{t[0]}/"><b>{t[1]}</b><span>{t[2]}</span></a></li>' for t in T)}</ul>
 <div class="perigo" style="margin-top:44px"><h2 style="margin-top:0">Perigo agora? Ligue 190.</h2><p style="margin:0">Violência contra a mulher: <a href="tel:180">180</a>. Contra criança, idoso ou pessoa com deficiência: <a href="tel:100">100</a>. Precisa conversar? O <a href="tel:188">188</a> atende a qualquer hora. <a href="violencia/">Como pedir proteção</a></p></div>'''
 grava('index.html',pagina('','Início',f'{tot} dúvidas do dia a dia e {len(BEN)} benefícios em palavras simples: família, moradia, vizinhos, trabalho, dívidas e casa própria. Grátis e sem CPF.',c))
 nf=pagina('','Página não encontrada','Página não encontrada','<h1>Esta página não existe</h1><p>O endereço pode ter mudado. Comece pelo início e escreva sua dúvida.</p><p><a class="botao" href="./">Ir para o início</a></p>').replace('<meta charset="utf-8">','<meta charset="utf-8"><base href="/Lugar-comum-bar/"><meta name="robots" content="noindex">').replace(f'<title>{NOME} Seus direitos em palavras simples',f'<title>Página não encontrada — {NOME}').replace('href="#conteudo"','href="/Lugar-comum-bar/404.html#conteudo"')
 grava('404.html',nf)
 grava('busca.json',json.dumps(B,ensure_ascii=False,separators=(',',':')))
-pg=['']+[p+'/' for p in ['beneficios','casa-propria','ajuda']+[t[0] for t in T]]
-grava('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>2026-12-29</lastmod></url>' for p in pg)+'</urlset>\n')
+pg=['']+[p+'/' for p in ['beneficios','estados','casa-propria','ajuda']+[t[0] for t in T]]
+grava('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{BASE}{p}</loc><lastmod>2026-12-30</lastmod></url>' for p in pg)+'</urlset>\n')
 grava('robots.txt',f'User-agent: *\nAllow: /\nSitemap: {BASE}sitemap.xml\n')
 grava('manifest.webmanifest',json.dumps(dict(name=NOME,short_name=NOME,description='Seus direitos em palavras simples',lang='pt-BR',start_url='./',display='standalone',background_color='#eef2fb',theme_color='#ffd23f',icons=[dict(src=f'icones/icone-{n}.png',sizes=f'{n}x{n}',type='image/png',purpose='any') for n in(192,512)]+[dict(src='icones/icone-512.png',sizes='512x512',type='image/png',purpose='maskable')]),ensure_ascii=False))
 print(tot,'dúvidas',len(BEN),'benefícios',len(B),'na busca',len(pg),'páginas')
