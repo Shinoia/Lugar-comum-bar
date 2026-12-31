@@ -5,7 +5,7 @@ Curso novo: ferramentas/cursos.txt. Exercício novo: ferramentas/exercicios.txt.
 import json, re, hashlib, os, sys, html
 from datetime import date
 R = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); os.chdir(R)
-NOME = 'Cursos'                       # nome provisório: trocar aqui quando o Shino escolher
+NOME = 'BoraCurso'
 SITE = 'https://shinoia.github.io/Lugar-comum-bar/'
 RAIZ = '/Lugar-comum-bar/'            # vira '/' com domínio próprio
 TESTE = True                          # área de testes: não aparece no Google
@@ -62,7 +62,7 @@ def pagina(cam, titulo, desc, corpo, inicio, corpo_cls='', indexar=True):
     p = '../' if cam else './'
     menu = ''.join(f'<a href="{p}{h}/"{" class=ativo aria-current=page" if cam == h + "/" else ""}>{t}</a>' for h, t in (('cursos', 'Todos os cursos'), ('exercicios', 'Exercícios')))
     if cam[:-1] in CATS: menu += f'<a href="./" class="ativo aqui" aria-current="page">{e(CATS[cam[:-1]][0])}</a>'
-    og = ''.join(f'<meta property="og:{k}" content="{e(v)}">\n' for k, v in [('type', 'website'), ('site_name', NOME), ('locale', 'pt_BR'), ('title', titulo), ('description', desc), ('url', SITE + cam), ('image', SITE + 'og-cursos-4.jpg'), ('image:secure_url', SITE + 'og-cursos-4.jpg'), ('image:type', 'image/jpeg'), ('image:width', '1200'), ('image:height', '630'), ('image:alt', 'Cursos grátis por categoria')])
+    og = ''.join(f'<meta property="og:{k}" content="{e(v)}">\n' for k, v in [('type', 'website'), ('site_name', NOME), ('locale', 'pt_BR'), ('title', titulo), ('description', desc), ('url', SITE + cam), ('image', SITE + 'og-boracurso-1.jpg'), ('image:secure_url', SITE + 'og-boracurso-1.jpg'), ('image:type', 'image/jpeg'), ('image:width', '1200'), ('image:height', '630'), ('image:alt', 'Cursos grátis por categoria')])
     s = f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -94,7 +94,7 @@ def pagina(cam, titulo, desc, corpo, inicio, corpo_cls='', indexar=True):
 {corpo}
 <footer><a class="hub" href="#" data-contato>Contato</a> <a class="hub" href="{p}privacidade.html">Privacidade</a> <a class="hub" href="https://estudaevai.com.br/">Mais sites</a><p class="direitos">© {date.today().year} {NOME}. Todos os direitos reservados.</p><span id="versao"></span></footer>
 <script src="{p}app.js?v={V}"></script>
-{f'<script src="{p}contato.js?v={V}" data-api="{API}" data-site="cursos" data-fundo="#fff" data-texto="#0d1f19" data-cor="#0a3a2f" data-cor-texto="#fff"></script>' if API else ''}
+{f'<script src="{p}contato.js?v={V}" data-api="{API}" data-site="boracurso" data-fundo="#fff" data-texto="#0d1f19" data-cor="#0a3a2f" data-cor-texto="#fff"></script>' if API else ''}
 <script>{inicio}</script>
 </body>
 </html>

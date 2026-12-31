@@ -1,11 +1,11 @@
-/* Cursos (nome provisório) — app.js
+/* BoraCurso — app.js
    Site: GitHub Pages | Cursos e exercícios: pasta dados/ | Login e placar: Apps Script + planilha.
    Login, acessibilidade e instalação vieram do Bateu Gabarito. */
 'use strict';
 
 // ====== CONFIGURAÇÃO ======
 const API_URL = ''; // endereço /exec do Apps Script; vazio = login e contato ficam escondidos
-const VERSAO_SITE = '0004';
+const VERSAO_SITE = '0005';
 const VERSAO_PLANILHA_PADRAO = '0001';
 const ESPERA_AUTO = 2600; // ms até ir para a próxima depois de acertar
 const POR_VEZ = 24; // cursos mostrados por vez

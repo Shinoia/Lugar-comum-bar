@@ -1,4 +1,4 @@
-/* Cursos — service worker (app instalável).
+/* BoraCurso — service worker (app instalável).
    Páginas e arquivos do site: busca na internet primeiro e guarda uma cópia;
    sem internet, usa a cópia. Só apaga cópias deste site (o endereço é dividido com outros). */
 const CACHE = 'cs-v@@V@@';

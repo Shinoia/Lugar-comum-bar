@@ -1,6 +1,6 @@
 {
- "name": "Cursos",
- "short_name": "Cursos",
+ "name": "BoraCurso",
+ "short_name": "BoraCurso",
  "description": "Cursos grátis por categoria e exercícios com gabarito.",
  "lang": "pt-BR",
  "id": "./",

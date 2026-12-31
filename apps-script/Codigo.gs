@@ -1,14 +1,14 @@
 /**
- * Cursos (nome provisório) — Apps Script da planilha
+ * BoraCurso — Apps Script da planilha
  * Menu EXECUTAR: só a função "executar" (as outras terminam com _).
  * doGet/doPost precisam ter esse nome para o app da web funcionar.
  * Os cursos e os exercícios ficam no site. A planilha guarda contas, placar, contato e o LOG.
  */
 const VERSAO_PLANILHA = '0001';
-const VERSAO_SITE = '0004';
-const SITE_NOME = 'Cursos';
+const VERSAO_SITE = '0005';
+const SITE_NOME = 'BoraCurso';
 const SITE_URL = 'https://shinoia.github.io/Lugar-comum-bar/';
-const REMETENTE = 'cursos@estudaevai.com.br';
+const REMETENTE = 'boracurso@estudaevai.com.br';
 const UFS = ['AC', 'AL', 'AP', 'AM', 'BA', 'CE', 'DF', 'ES', 'GO', 'MA', 'MT', 'MS', 'MG', 'PA', 'PB', 'PR', 'PE', 'PI', 'RJ', 'RN', 'RS', 'RO', 'RR', 'SC', 'SP', 'SE', 'TO'];
 const CAB_KEY = ['Usuário', 'Senha/Código', 'Perfil', 'Celular', 'Criado em', 'Nome', 'E-mail', 'Cidade', 'UF'];
 const CAB_PROGRESSO = ['Nick', 'Acertos', 'Erros', '%', 'Respondidas', 'Progresso', 'Último acesso'];
