@@ -1,0 +1,220 @@
+# nome | horas (vazio = não consta na lista) | id ou caminho | nível
+# @plataforma categoria
+@ifrs? informatica
+Administrador de Banco de Dados||10391
+Apresentações Google||10406
+Automação de Sistemas||10421
+Banco de Dados 1: fundamentos||10425
+Banco de Dados: Oracle PL/SQL||10426
+Bibliotecas Gráficas no contexto dos Jogos Digitais||10428
+Computação: Fundamentos||10433
+CSS3: Estilizando Páginas Web com Estilo||10443
+Descoberta de Conhecimento em Bases de Dados: fundamentos||10449
+Desenvolvimento Backend com PHP: POO e Integração com MySQL||10450
+Documentos Google: editor de textos||10600
+Gestão de Projetos de Software com PMBOK: Guia Essencial para Iniciantes||10496
+Google Drive||10501
+HTML5: Fundamentos para Construção de Páginas Web Modernas||10508
+Instalador e Reparador de Redes de Computadores||10534
+JavaScript: Fundamentos para Desenvolvimento Web Interativo||10536
+Lógica de Programação: começando a desenvolver seus primeiros programas||10544
+Lógica de Programação: deixando os seus programas espertos||10545
+Lógica de Programação: múltiplos valores e módulos||10609
+Node.js: Introdução ao Desenvolvimento de APIs Modernas||10560
+PHP para Iniciantes: Fundamentos Práticos para o Desenvolvimento Web||10620
+Planilhas Google: Planilha Eletrônica||10565
+Programação Básica com Java I||10571
+Programação Básica com Java II||10570
+Programação Básica com Java III||10626
+Programador Web||10627
+Projeto de Sistemas Web||10572
+Raspberry PI Básico para IoT||10639
+Raspberry PI e Aplicações||10580
+@ifrs? comunicacao
+Inkscape||10533
+@ifrs? administracao
+Administração Estratégica||10388
+Administração: fundamentos||10390
+Agente de Desenvolvimento Cooperativista||10394
+Almoxarife||10402
+Assistente Administrativo||10409
+Assistente Administrativo no Serviço Público||10410
+Assistente de Logística||10412
+Assistente de Recursos Humanos||10414
+Assistente de Serviços em Comércio Exterior||10416
+Atendimento, Comunicação e Práticas Administrativas||10420
+Comunicação e Atendimento ao Cliente||10434
+Cooperativismo, Governança e Gestão Coletiva||10325
+Gerenciamento de Equipes||10489
+Gestão Administrativa no Setor Público||10491
+Gestão de Carreiras e Participação em Processos Seletivos||10492
+Gestão de Pessoas e Relações de Trabalho||10495
+@ifrs? financas
+Administração Financeira||10389
+Assistente de Contabilidade||10411
+Assistente de Tesouraria||10417
+Assistente Financeiro||10419
+Contabilidade Pública||10439
+Finanças para Empreendedores||10476
+Finanças Pessoais||10477
+Finanças Públicas||10478
+Finanças, Orçamento e Controle no Setor Público||10324
+@ifrs? direito
+Contratos||10440
+Convênios||10441
+Direito Administrativo||10452
+Direito: noções||10453
+Ética no Serviço Público||10471
+@ifrs? saude
+Alimentação, Nutrição e Saúde Infantil||10312
+Burnout: Reconhecimento, Prevenção e Cuidado||10380
+Coronavírus: conceitos e cuidados||10597
+Cuidado, Saúde e Desenvolvimento na Infância||10311
+Cuidador de Idoso||10445
+Cuidador Infantil||10446
+Cuidados na infância: conceitos iniciais||10447
+Epidemiologia||10465
+Exercitando a Paternidade: cuidado e autocuidado||10604
+Primeiros Socorros para Profissionais de Saúde||10625
+Promoção da Saúde e Organização do Trabalho Comunitário||10316
+Proteção e Resiliência da População Idosa em Situações de Riscos e Desastres Naturais||10657
+Psicologia Aplicada à Reabilitação||10575
+Psicologia do Trabalho||10577
+Saúde Comunitária e Promoção da Saúde||10313
+Saúde Ocupacional||10585
+@ifrs? educacao
+Altas Habilidades / Superdotação no Brasil: Percurso Histórico-Normativo e o Advento da Lei nº 15.436/2026||10643
+Altas Habilidades / Superdotação: conceitos||10403
+Biologia||10429
+@ifrs? alimentacao
+Maquiagem: produtos||10547
+@ifrs? agro
+Agente de Desenvolvimento Socioambiental||10395
+Agente de Gestão de Resíduos Sólidos||10396
+Educação Ambiental||10601
+Existe o aquecimento global?||10474
+Geologia Ambiental||10488
+Gerenciamento de Resíduos||10490
+Objetivos de Desenvolvimento Sustentável (ODS)||10612
+Planejamento Ambiental||10563
+Reciclador||10628
+Sustentabilidade Ambiental, Social e Econômica||10640
+@ifrs idiomas
+Ensino de Português Brasileiro como Língua de Acolhimento|20|10463
+Espanhol 1|30|10467
+Espanhol 2|30|10468
+Inglês 1|30|10518
+Inglês 2|30|10520
+Inglês 3|30|10522
+Inglês 4|30|10524
+Inglês 5|30|10526
+Inglês 6|30|10528
+Inglês 7|30|10607
+Inglês 8|30|10529
+Inglês 9|30|10530
+Inglês 10|30|10512
+Inglês 11|30|10513
+Inglês 12|30|10514
+Inglês 13|30|10515
+Inglês 14|30|10516
+Libras para Professores|40|10539
+Libras: compreensão básica|90|10538
+Língua Portuguesa e Cultura Brasileira para Estrangeiros Básico|200|10542
+Língua Portuguesa e Cultura Brasileira para Estrangeiros Intermediário|200|10543
+@ifrs portugues
+Gêneros Textuais Acadêmicos|40|10483
+Literatura|40|10608
+Português Instrumental|20|10567
+Estatística: conceitos e representações|20|10469
+Estatística: medidas de posição e dispersão|20|10603
+Funções Matemáticas Aplicadas à Área da Saúde I|20|10650
+Matemática Básica: Nivelamento|40|10552
+Matemática em Diferentes Contextos - parte 1|40|10611
+Matemática em Diferentes Contextos - parte 2|40|10553
+Matemática em Diferentes Contextos - parte 3|40|10554
+Probabilidade: conceitos iniciais|40|10569
+@ifrs financas
+Educação Financeira|20|10461
+Matemática Financeira|20|10555
+Operacionalização de Valores Monetários|20|10613
+@ifrs industria
+Impressão 3D para iniciantes|20|10510
+Soldagem com Eletrodo Revestido|20|10633
+Tintas industriais: tipos, aplicações e caracterizações|30|10635
+Zelador|200|10591
+Química|40|10579
+Sistemas de Unidades, Conversões e Análise Dimensional|30|10586
+@ifrs alimentacao
+Agente de Alimentação Escolar|200|10393
+Alimentação Saudável e Sustentável na Escola|30|10401
+Análise Sensorial|30|10404
+Bebidas: conceitos e tipos|30|10427
+Bolos caseiros: técnicas essenciais|20|10642
+Confeitaria|20|10437
+Gastronomia: eventos|25|10481
+Gastronomia: história|20|10482
+Higiene e Controle de Qualidade de Alimentos|50|10502
+Legislação de Alimentos|30|10537
+Panificação|30|10561
+@ifrs agro
+Agricultor Agroflorestal|200|10593
+Agricultor Familiar|200|10398
+Agricultura e Desenvolvimento Rural Sustentável|40|10399
+Aquicultor|200|10407
+Aspectos Reprodutivos de Bovinos|40|10408
+Auxiliar de Agroecologia|200|10422
+Fruticultor|200|10479
+Poda da Videira|40|10623
+Viticultura: conceitos básicos|60|10637
+@ifrs educacao
+Palavra brincada: infância, literatura e contação de histórias|40|10618
+Políticas públicas para a leitura: práticas a partir do PNLD Literário|30|10566
+Alfabetização e Letramento|20|10400
+Aprendizagem Significativa|30|10405
+Assistente de Secretaria Escolar|200|10415
+Assistente Escolar|200|10418
+Autismo em Sala de Aula: Estratégias de Inclusão e Aprendizagem|30|10647
+Auxiliar Pedagógico|200|10423
+Como Usar o Laboratório de Informática nas aulas? Ensino Infantil e Fundamental - Anos Iniciais|20|10596
+Cuidado e Desenvolvimento na Educação Infantil|90|10444
+Cuidador de Estudantes com Autismo no Ambiente Escolar: fundamentos, práticas e trabalho colaborativo|20|10649
+Didática|60|10451
+Direitos Humanos, Diversidade e Inclusão Educacional|30|10454
+Educação Brasileira|60|10602
+Educação de Jovens e Adultos Integrada à Educação Profissional e Tecnológica|100|10460
+Educação Profissional e o Novo Ensino Médio|25|10462
+Extensão para Estudantes|20|10605
+Gestão de Documentos e Organização Escolar|140|10493
+Gestão em Educação Escolar|30|10498
+Gestor Escolar|200|10500
+Monitor de Transporte Escolar|200|10007
+Organização do Trabalho Escolar|110|10321
+Personalização do Ensino a partir de Metodologias Ativas|30|10562
+Pesquisa em Sala de Aula na Educação Básica|40|10619
+Possibilidades para a fabricação digital de recursos de Tecnologia Assistiva de Baixo Custo na educação|40|10568
+Projetos Educacionais e Interdisciplinares|30|10573
+Psicologia da Aprendizagem|40|10576
+Tecnologia Assistiva no Contexto Educacional|60|10588
+@ifrs comunicacao
+Cultura Digital e Educação Midiática|30|10448
+@ifrs direito
+Introdução à Organização das Nações Unidas e às simulações acadêmicas e escolares (MUNs)|40|10535
+@bradesco informatica
+AI-900 - Fundamentos de IA no Azure|16|AI900Azure|Iniciante
+@bradesco financas
+Análise de Balanços|10|Analise-de-Balan%C3%A7os|Avançado
+Construindo minha Proteção Financeira|2|Construindo-minha-Protecao-Financeira|Iniciante
+Contabilidade Empresarial|10|Contabilidade-Empresarial|Avançado
+Educação Financeira|4|educacao-financeira|Iniciante
+@bradesco administracao
+Como Conseguir um Novo Emprego|4|Como-Conseguir-um-Novo-Emprego|Iniciante
+Desenvolvimento Profissional|8|desenvolvimento-profissional|Iniciante
+@bradesco comunicacao
+Comunicação e Mobilização com IA|2|comunicacao_IA|Iniciante
+@bradesco portugues
+Comunicação Escrita: Ortografia, Gramática e Texto|16|comunicacao_escrita|Iniciante
+@bradesco educacao
+Conceitos de Aprendizagem Criativa|6|conceitos-de-aprendizagem-criativa|Iniciante
+Design Thinking para Educadores|20|design-thinking-para-educadores|Iniciante
+@bradesco saude
+Controle de Impulso e Manejo de Raiva, Vergonha e Inveja|4|controle-de-impulso-e-manejo-de-raiva-vergonha-e-inveja|Iniciante

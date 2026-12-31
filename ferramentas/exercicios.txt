@@ -1,0 +1,73 @@
+# pergunta | certa | errada | errada | errada | explicação
+@informatica
+Num computador, qual atalho desfaz a última ação na maioria dos programas do Windows?|Ctrl + Z|Ctrl + C|Ctrl + P|Ctrl + A|Ctrl + Z desfaz. Ctrl + C copia, Ctrl + P imprime e Ctrl + A seleciona tudo.
+Numa planilha, as células A1, A2 e A3 têm os valores 10, 20 e 30. Quanto dá a fórmula =MÉDIA(A1:A3)?|20|60|30|10|A média é a soma dividida pela quantidade: (10 + 20 + 30) ÷ 3 = 20.
+Em programação, o que faz um laço de repetição, como o "while"?|Repete um trecho enquanto a condição for verdadeira|Guarda um valor para usar depois|Encerra o programa na hora|Transforma texto em número|"While" quer dizer "enquanto": o trecho se repete até a condição deixar de ser verdadeira.
+Numa página da web, qual linguagem define a estrutura do conteúdo, como títulos e parágrafos?|HTML|CSS|SQL|PDF|O HTML dá a estrutura. O CSS cuida da aparência e o SQL conversa com bancos de dados.
+Qual destas é a senha mais segura?|Uma frase longa, com palavras sem ligação entre si|O nome do cachorro|A data do seu aniversário|A sequência 12345678|Quanto mais longa e menos previsível, mais difícil de adivinhar. Nome, data e sequência são os primeiros testes de quem invade.
+@administracao
+Na sigla PDCA, usada para melhorar processos, o que quer dizer a letra C (de "check")?|Verificar os resultados|Comprar materiais|Contratar pessoas|Cancelar o plano|PDCA é planejar, fazer, verificar e agir. "Check" é a hora de conferir se deu certo.
+Na análise SWOT (ou FOFA), qual destes itens é uma ameaça?|A chegada de um concorrente forte no bairro|A equipe bem treinada|O estoque mal organizado|A marca conhecida pelos clientes|Ameaça vem de fora da empresa. Equipe, estoque e marca são pontos de dentro.
+No estoque, o método PEPS faz sair primeiro qual produto?|O que entrou primeiro|O que entrou por último|O mais caro|O mais pesado|PEPS quer dizer "primeiro que entra, primeiro que sai". Ajuda a não deixar produto vencer.
+Um cliente chega reclamando de um erro da loja. Qual é a melhor primeira atitude?|Ouvir até o fim, sem interromper|Explicar que a culpa é de outro setor|Pedir que ele volte outro dia|Falar mais alto que ele|Ouvir primeiro acalma e mostra qual é o problema. Só depois vem a solução.
+Uma empresa compra um produto por R$ 40 e vende por R$ 60. Qual é o lucro bruto em cada venda?|R$ 20|R$ 60|R$ 40|R$ 100|Lucro bruto é o preço de venda menos o custo do produto: 60 − 40 = 20.
+@financas
+Uma loja oferece um produto de R$ 200 com 15% de desconto. Quanto você paga?|R$ 170|R$ 185|R$ 215|R$ 150|15% de 200 é 30. Então 200 − 30 = 170.
+R$ 1.000 aplicados a juros simples de 2% ao mês rendem quanto em 3 meses?|R$ 60|R$ 20|R$ 61,21|R$ 600|Nos juros simples, o rendimento é sempre sobre o valor inicial: 1.000 × 0,02 × 3 = 60.
+Qual é a principal função de uma reserva de emergência?|Pagar imprevistos sem fazer dívida|Comprar presentes no fim do ano|Investir em ações de risco|Trocar de celular todo ano|A reserva cobre despesas inesperadas, como conserto ou perda de renda. Por isso precisa ser fácil de sacar.
+Num balanço patrimonial, o ativo é sempre igual a quê?|Passivo mais patrimônio líquido|Receitas menos despesas|Lucro mais impostos|Vendas menos compras|É a equação básica da contabilidade: ativo = passivo + patrimônio líquido.
+Se todos os preços sobem 10% e o seu salário continua igual, o que acontece?|Seu dinheiro compra menos|Seu dinheiro compra mais|Seu dinheiro compra a mesma coisa|Seu salário dobra de valor|Isso é perda do poder de compra: com o mesmo salário, dá para levar menos coisas.
+@direito
+No Brasil, qual é a lei mais importante, que fica acima de todas as outras?|A Constituição Federal|O Código Penal|O Código de Trânsito|A lei orgânica do município|Nenhuma lei pode contrariar a Constituição, que é de 1988.
+Quais são os três Poderes da República?|Legislativo, Executivo e Judiciário|Federal, Estadual e Municipal|Polícia, Exército e Justiça|Presidente, governador e prefeito|Está no artigo 2º da Constituição. Federal, estadual e municipal são os níveis de governo.
+Pelo Código de Defesa do Consumidor, qual é o prazo para desistir de uma compra feita pela internet?|7 dias depois de receber o produto|24 horas depois do pagamento|90 dias depois da entrega|Não existe prazo para desistir|É o direito de arrependimento, do artigo 49. Vale para compra fora da loja, sem precisar dar motivo.
+O que quer dizer o princípio da publicidade na administração pública?|Os atos do governo devem ser divulgados|O governo deve fazer propaganda na TV|Os servidores devem aparecer em fotos|As empresas devem anunciar em jornais|Publicidade aqui é transparência: a população tem direito de saber o que o governo faz.
+Para que serve o habeas corpus?|Proteger a liberdade de ir e vir|Cobrar uma dívida|Registrar um imóvel|Pedir a troca de um produto|Ele é usado quando alguém está preso, ou corre o risco de ser preso, de forma ilegal.
+@saude
+Qual é o número do SAMU, para emergência médica?|192|190|193|180|192 é o SAMU, 190 a Polícia Militar, 193 os Bombeiros e 180 a Central de Atendimento à Mulher.
+Uma pessoa queimou a mão numa panela. O que fazer primeiro?|Colocar a mão debaixo de água corrente, em temperatura ambiente|Passar pasta de dente|Colocar gelo direto na pele|Estourar as bolhas|A água corrente alivia e resfria. Pasta, gelo e furar bolha pioram a lesão. Queimadura grande precisa de médico.
+O que a vacina faz no corpo?|Ensina o corpo a se defender de uma doença|Mata todas as bactérias do corpo|Substitui a alimentação|Cura qualquer doença que já começou|Ela apresenta ao sistema de defesa um pedaço ou uma forma enfraquecida do micróbio, para ele reagir mais rápido depois.
+Qual atitude mais ajuda a combater o mosquito da dengue?|Não deixar água parada|Tomar antibiótico|Dormir com a luz acesa|Lavar a roupa com água quente|O Aedes aegypti põe ovos em água parada. Sem ela, o mosquito não nasce.
+Por que virar de posição, várias vezes ao dia, uma pessoa que não consegue sair da cama?|Para evitar feridas na pele|Para baixar a febre|Para aumentar a fome|Para melhorar a visão|Ficar muito tempo na mesma posição aperta a pele e causa a lesão por pressão, também chamada de escara.
+@educacao
+O que é avaliação diagnóstica?|A que descobre o que o aluno já sabe antes de começar|A que dá a nota final do ano|A que é feita só por médicos|A que classifica as escolas do país|Ela serve de ponto de partida para o professor planejar as aulas.
+O que diz a sigla EJA?|Educação de Jovens e Adultos|Ensino Júnior Avançado|Exame Judicial de Aprendizagem|Escola de Jogos e Artes|A EJA é para quem não terminou os estudos na idade esperada.
+Qual documento define o que os alunos devem aprender na educação básica do Brasil?|BNCC|CNH|FGTS|CLT|BNCC é a Base Nacional Comum Curricular.
+Para Ausubel, o que torna a aprendizagem significativa?|Ligar o assunto novo ao que o aluno já sabe|Repetir o texto até decorar|Fazer provas toda semana|Copiar a matéria do quadro|David Ausubel defendia que o que o aluno já sabe é o que mais influencia a aprendizagem.
+Qual atitude ajuda a incluir um aluno com autismo na sala de aula?|Avisar com antecedência as mudanças na rotina|Mudar tudo de surpresa todos os dias|Deixar o aluno sempre sozinho|Falar com muitas ironias|Rotina previsível e linguagem direta costumam dar segurança. Cada aluno é diferente, e a família ajuda a entender o que funciona.
+@idiomas
+Complete em inglês: "She ___ a teacher."|is|are|am|be|Com he, she e it, o verbo "to be" vira "is": ela é professora.
+Em espanhol, o que quer dizer "embarazada"?|Grávida|Envergonhada|Embaraçada|Atrasada|É um falso amigo: parece "embaraçada", mas quer dizer grávida.
+Em inglês, qual é o passado do verbo "go"?|went|goed|gone|going|"Go" é irregular: go, went, gone. "Gone" é o particípio.
+O que é a Libras?|A língua brasileira de sinais|Um jeito de escrever em relevo|Uma linguagem de computador|Uma tradução do espanhol|A Libras é uma língua completa, com gramática própria, reconhecida por lei em 2002. Escrita em relevo é o braile.
+Em inglês, o que quer dizer "pretend"?|Fingir|Pretender|Prender|Emprestar|Outro falso amigo. "Pretender" em inglês é "intend".
+@portugues
+Qual frase está escrita corretamente?|Fui à feira comprar frutas.|Fui a feira comprar frutas.|Fui há feira comprar frutas.|Fui ah feira comprar frutas.|"Ir a" + "a feira" = à, com crase. "Há" é do verbo haver, como em "há dois dias".
+Qual palavra completa a frase? "Não fui ___ estava chovendo."|porque|por que|por quê|porquê|Na resposta ou explicação usa-se "porque", junto e sem acento.
+Uma receita para 4 pessoas usa 300 g de arroz. Quanto usar para 6 pessoas?|450 g|400 g|500 g|600 g|300 ÷ 4 = 75 g por pessoa. 75 × 6 = 450 g.
+Quanto é 3/4 de 80?|60|40|75|20|80 ÷ 4 = 20. Três partes de 20 são 60.
+Num dado comum, qual é a chance de sair um número par?|50%|25%|33%|60%|Os pares são 2, 4 e 6: 3 resultados em 6, ou seja, metade.
+@industria
+O que quer dizer a sigla EPI?|Equipamento de Proteção Individual|Empresa de Produção Industrial|Exame Para Instalador|Entrega Por Inspeção|São itens como capacete, luva, óculos e protetor de ouvido.
+Quantos milímetros tem 1 metro?|1.000|100|10|10.000|1 metro = 100 centímetros = 1.000 milímetros.
+Na impressão 3D por filamento, o que faz o bico (nozzle)?|Solta o plástico derretido, camada por camada|Esfria a mesa|Corta a peça no fim|Mede o peso da peça|O filamento derrete e sai pelo bico, que desenha uma camada em cima da outra.
+Numa planta na escala 1:50, uma parede mede 6 cm. Qual é o tamanho real?|3 m|30 cm|5 m|6 m|Cada centímetro vale 50 cm. 6 × 50 = 300 cm, ou 3 metros.
+Antes de mexer numa instalação elétrica, o que vem primeiro?|Desligar o disjuntor e testar se não há tensão|Molhar as mãos|Subir numa escada de metal|Trocar os fios com a energia ligada|Desligar não basta: é preciso conferir com o testador. Serviço em eletricidade é para profissional habilitado.
+@alimentacao
+Por que não usar a mesma tábua para carne crua e salada, sem lavar?|Para não passar micróbios da carne para a salada|Para a carne não perder o gosto|Para a tábua não mudar de cor|Para a salada não murchar|Isso se chama contaminação cruzada. A salada é comida crua, então o micróbio não morre no fogo.
+O que o fermento biológico faz na massa do pão?|Produz gás, que faz a massa crescer|Deixa a massa salgada|Tira a água da farinha|Dá cor à casca|As leveduras comem os açúcares e soltam gás carbônico, que fica preso na massa.
+Onde descongelar carne com segurança?|Dentro da geladeira|Em cima da pia, a noite toda|No sol|Dentro do armário|Na geladeira ela descongela sem ficar na temperatura em que os micróbios se multiplicam rápido.
+O que o glúten faz na massa de pão?|Dá elasticidade|Deixa a massa doce|Mata os micróbios|Deixa a massa colorida|O glúten forma uma rede que estica e segura o gás do fermento.
+Antes de usar um cosmético novo na pele, qual cuidado é o mais indicado?|Ler o rótulo e testar numa área pequena|Passar bastante no rosto todo|Misturar com outros produtos|Usar mesmo vencido, se o cheiro estiver bom|O teste ajuda a perceber alergia antes de usar no rosto. Produto vencido não se usa.
+@agro
+Por que fazer rotação de culturas?|Para cuidar do solo e quebrar o ciclo das pragas|Para plantar sempre a mesma coisa|Para gastar mais água|Para deixar a terra sem cobertura|Mudar a planta de cada safra varia os nutrientes usados e atrapalha a praga que se acostumou com uma cultura.
+Em qual lixeira vai o papel limpo e seco, na coleta seletiva?|Azul|Vermelha|Verde|Amarela|No padrão brasileiro, azul é papel, vermelho é plástico, verde é vidro e amarelo é metal.
+O que é compostagem?|Transformar restos de comida e folhas em adubo|Queimar o lixo no quintal|Enterrar plástico na horta|Misturar cimento com terra|Micróbios e pequenos animais decompõem os restos e formam um adubo natural.
+Qual gás é o que mais contribui para o aquecimento global causado pelas pessoas?|Gás carbônico (CO₂)|Oxigênio|Nitrogênio|Hélio|Ele vem principalmente da queima de combustíveis como petróleo, carvão e gás.
+Para que serve a mata na beira dos rios (mata ciliar)?|Segurar o barranco e proteger a água|Deixar o rio mais raso|Impedir que os animais bebam água|Aumentar a erosão|As raízes seguram a terra, que assim não cai no rio.
+@comunicacao
+O que é fake news?|Notícia falsa feita para enganar|Notícia muito antiga|Notícia de outro país|Notícia sem foto|Antes de repassar, veja quem publicou, a data e se outros veículos sérios confirmam.
+Qual formato de imagem pode ser aumentado sem perder qualidade?|Vetorial (SVG)|Foto em JPG|Captura de tela em PNG|GIF animado|O vetor é feito de linhas e curvas calculadas, por isso não fica quadriculado.
+Quais são as cores primárias da luz, usadas nas telas?|Vermelho, verde e azul|Amarelo, preto e branco|Laranja, roxo e verde|Ciano, magenta e amarelo|É o RGB. Ciano, magenta e amarelo são da impressão (CMYK, com o preto).
+Num pedido para uma inteligência artificial, o que mais ajuda a ter boa resposta?|Dizer o objetivo, o público e o formato que você quer|Escrever só uma palavra|Escrever tudo em maiúsculas|Pedir várias coisas sem relação de uma vez|Quanto mais claro o contexto, mais útil a resposta. E sempre confira os fatos.
+Você achou uma foto bonita na internet. O que fazer antes de usar no seu trabalho?|Ver se a licença permite o uso|Cortar o nome do autor|Usar, porque está na internet|Mudar a cor e dizer que é sua|Foto na internet também tem dono. Procure imagens com licença livre ou peça autorização.

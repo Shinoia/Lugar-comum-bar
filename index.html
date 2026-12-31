@@ -2,11 +2,83 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>try{["dalt","bv","contraste","disl","mov","ler","voz","alvos","tempo","libras"].forEach(function(k){localStorage.getItem("cs_a_"+k)==="1"&&document.documentElement.setAttribute("data-"+k,"")});var f=localStorage.getItem("cs_a_fonte");f&&f!=="1"&&document.documentElement.setAttribute("data-fonte",f);matchMedia("(prefers-reduced-motion: reduce)").matches&&localStorage.getItem("cs_a_mov")!=="0"&&document.documentElement.setAttribute("data-mov","")}catch(e){}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="0;url=https://estudaevai.com.br/">
-<link rel="canonical" href="https://estudaevai.com.br/">
-<title>Estuda e Vai</title>
+<link rel="canonical" href="https://shinoia.github.io/Lugar-comum-bar/">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="./icones/favicon-32.png">
+<link rel="apple-touch-icon" href="./icones/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Cursos">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Cursos: cursos grátis por categoria</title>
+<meta name="description" content="193 cursos grátis de escolas conhecidas, separados por categoria, e exercícios com gabarito e explicação na hora.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Cursos">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Cursos: cursos grátis por categoria">
+<meta property="og:description" content="193 cursos grátis de escolas conhecidas, separados por categoria, e exercícios com gabarito e explicação na hora.">
+<meta property="og:url" content="https://shinoia.github.io/Lugar-comum-bar/">
+<meta property="og:image" content="https://shinoia.github.io/Lugar-comum-bar/og-cursos-1.jpg">
+<meta property="og:image:secure_url" content="https://shinoia.github.io/Lugar-comum-bar/og-cursos-1.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cursos grátis, separados por categoria">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="./estilo.css?v=0001">
 </head>
-<body></body>
+<body class="home">
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+<header>
+  <a class="logo" href="./"><img src="./logo.svg" alt="" width="40" height="40">Cursos</a>
+  <nav aria-label="Menu"><a href="./cursos/">CATÁLOGO</a><a href="./exercicios/">EXERCÍCIOS</a></nav>
+  <div id="login"></div>
+</header>
+<section class="h-topo" id="conteudo" tabindex="-1">
+  <h1 class="sr">Qual curso você faz hoje?</h1>
+  <div class="vitrine" aria-hidden="true">
+    <div class="v-linha"><a class="pilula" href="idiomas/" tabindex="-1">IDIOMAS</a><span class="fio"></span><span class="v-txt cheia">QUAL</span></div>
+    <div class="v-linha dir"><span class="v-txt contorno">CURSO</span><span class="fio"></span><a class="pilula" href="informatica/" tabindex="-1">INFORMÁTICA</a></div>
+    <div class="v-linha"><a class="pilula" href="saude/" tabindex="-1">SAÚDE</a><span class="fio"></span><span class="v-txt inclinada">HOJE?</span></div>
+  </div>
+  <div class="h-texto">
+    <p class="h-sub">Cursos grátis de escolas conhecidas, separados por categoria. Escolha um, abra na página da escola e treine aqui com exercícios que mostram a certa na hora.</p>
+    <div class="h-acoes"><a class="h-btn" href="cursos/">Ver os cursos</a><a class="h-btn sec" href="exercicios/">Fazer exercícios</a></div>
+    <form class="busca-home" id="h-busca" role="search"><input name="q" type="search" autocomplete="off" aria-label="Buscar curso" placeholder="O que você quer aprender?"><button>Buscar</button></form>
+  </div>
+  <div class="cartao">
+    <div class="cartao-cab"><span class="pilula mini">Teste rápido</span><span class="fio"></span></div>
+    <div id="h-questao" class="cartao-corpo"><p class="muted">Separando uma questão…</p></div>
+  </div>
+</section>
+<main class="h-main">
+  <section class="folhas" aria-label="Categorias"><h2>Escolha a categoria</h2>
+    <a class="folha" href="informatica/"><span class="folha-nome">Informática e Tecnologia</span><span class="folha-bolas" aria-hidden="true"><i class="b"></i><i></i><i></i><i></i></span><span class="folha-info">30 cursos e 5 exercícios</span></a>
+    <a class="folha" href="administracao/"><span class="folha-nome">Administração e Negócios</span><span class="folha-bolas" aria-hidden="true"><i></i><i class="b"></i><i></i><i></i></span><span class="folha-info">18 cursos e 5 exercícios</span></a>
+    <a class="folha" href="financas/"><span class="folha-nome">Finanças</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i class="b"></i><i></i></span><span class="folha-info">16 cursos e 5 exercícios</span></a>
+    <a class="folha" href="direito/"><span class="folha-nome">Direito e Cidadania</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i></i><i class="b"></i></span><span class="folha-info">6 cursos e 5 exercícios</span></a>
+    <a class="folha" href="saude/"><span class="folha-nome">Saúde</span><span class="folha-bolas" aria-hidden="true"><i class="b"></i><i></i><i></i><i></i></span><span class="folha-info">17 cursos e 5 exercícios</span></a>
+    <a class="folha" href="educacao/"><span class="folha-nome">Educação</span><span class="folha-bolas" aria-hidden="true"><i></i><i class="b"></i><i></i><i></i></span><span class="folha-info">33 cursos e 5 exercícios</span></a>
+    <a class="folha" href="idiomas/"><span class="folha-nome">Idiomas</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i class="b"></i><i></i></span><span class="folha-info">21 cursos e 5 exercícios</span></a>
+    <a class="folha" href="portugues/"><span class="folha-nome">Português e Matemática</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i></i><i class="b"></i></span><span class="folha-info">12 cursos e 5 exercícios</span></a>
+    <a class="folha" href="industria/"><span class="folha-nome">Indústria e Construção</span><span class="folha-bolas" aria-hidden="true"><i class="b"></i><i></i><i></i><i></i></span><span class="folha-info">6 cursos e 5 exercícios</span></a>
+    <a class="folha" href="alimentacao/"><span class="folha-nome">Alimentação e Beleza</span><span class="folha-bolas" aria-hidden="true"><i></i><i class="b"></i><i></i><i></i></span><span class="folha-info">12 cursos e 5 exercícios</span></a>
+    <a class="folha" href="agro/"><span class="folha-nome">Agro e Meio Ambiente</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i class="b"></i><i></i></span><span class="folha-info">19 cursos e 5 exercícios</span></a>
+    <a class="folha" href="comunicacao/"><span class="folha-nome">Comunicação e Artes</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i></i><i class="b"></i></span><span class="folha-info">3 cursos e 5 exercícios</span></a>
+  </section>
+  <section class="passos" aria-label="Como funciona"><h2>Como funciona</h2><ol>
+    <li><b>Escolha o curso</b><span>Veja a duração, o prazo e a escola antes de abrir.</span></li>
+    <li><b>Faça na escola</b><span>A inscrição, as aulas e o certificado são no site da própria escola.</span></li>
+    <li><b>Treine aqui</b><span>Responda os exercícios da categoria. A resposta e a explicação aparecem na hora.</span></li>
+  </ol></section>
+  <section class="app-faixa"><img src="icones/icone-192.png" alt="" width="64" height="64"><div><h2>Leve no bolso</h2><p>Instale no celular, no tablet ou no computador. Abre com um toque, em tela cheia.</p></div><button class="h-btn" data-instalar hidden>Instalar app</button></section>
+</main>
+<footer><a class="hub" href="#" data-contato>Contato</a> <a class="hub" href="./privacidade.html">Privacidade</a> <a class="hub" href="https://estudaevai.com.br/">Mais sites</a><p class="direitos">© 2026 Cursos. Todos os direitos reservados.</p><span id="versao"></span></footer>
+<script src="./app.js?v=0001"></script>
+<script>CS.iniciaHome();</script>
+</body>
 </html>
