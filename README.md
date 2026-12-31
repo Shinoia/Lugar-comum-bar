@@ -1,6 +1,4 @@
-# Tenho Direito?
-Página de utilidade pública: direitos e benefícios em palavras simples. Nome provisório.
-- Conteúdo: `ferramentas/conteudo.py` e `ferramentas/dados/`
-- Montar as páginas: `python3 ferramentas/monta.py`
-- A página antiga está no ramo `pagina-antiga`.
-Sem login, sem CPF e sem guardar dados. Versão: site 0012, planilha 0001.
+# Área de testes
+Projetos novos são testados aqui antes de ganhar repositório próprio. Sem teste em andamento, a página fica em branco e leva para https://estudaevai.com.br.
+
+O antigo "Tenho Direito?" virou https://qualdireito.com.br (repositório `tenhodireito`). A última versão dele está no histórico, no commit 8c62cdd.
