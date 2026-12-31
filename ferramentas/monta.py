@@ -4,7 +4,7 @@ import csv,json,os,re,sys,html,unicodedata,shutil
 sys.dont_write_bytecode=True
 A=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(A);sys.path.insert(0,A)
 from conteudo import *
-V='0011';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='30/12/2026'
+V='0012';PLA='0001';BASE='https://shinoia.github.io/Lugar-comum-bar/';NOME='Tenho Direito?';DATA='31/12/2026'
 e=html.escape
 def slug(s):return re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFD',s.lower()).encode('ascii','ignore').decode()).strip('-')
 def local(s):
@@ -187,7 +187,7 @@ c+='<h2>Quem resolve o quê, sem cobrar</h2><dl class="resp">'+''.join(f'<dt><h3
 c+='<h2 id="defensoria">Defensoria Pública do seu estado</h2><p>São advogados pagos pelo estado para atender quem não pode pagar. Leve documento, comprovante de endereço, comprovante de renda e os papéis do caso.</p><div class="tab"><table><tr><th scope="col">Estado</th><th scope="col">Telefone</th><th scope="col">Site</th></tr>'
 for x in list(csv.reader(open('/dev/null')))+list(csv.reader(open(f'{A}/dados/defensorias.csv',encoding='utf-8-sig'),delimiter=';'))[1:]:
     tl='Veja no site' if 'CONFIRMADO' in x[2] else x[2]
-    c+=f'<tr><td>{e(re.sub(r" [(]..[)]","",x[0]))}</td><td>{e(tl)}</td><td><a href="{e(x[1])}" rel="noopener">Abrir</a></td></tr>'
+    c+=f'<tr><td>{e(re.sub(r" [(]..[)]","",x[0]))}</td><td>{e(tl)}<br><small>{e(x[3])}</small></td><td><a href="{e(x[1])}" rel="noopener">Abrir</a></td></tr>'
 c+='</table></div>'
 grava('ajuda/index.html',pagina('ajuda','Onde ir e para quem ligar','Telefones úteis e a Defensoria Pública de cada estado, para resolver seu problema de graça.',c))
 B.append(dict(p='Telefones úteis: 190, 180, 100, 192, 135',g='Onde ir',u='ajuda/',x='policia samu bombeiros inss disque denuncia telefone emergencia'))
