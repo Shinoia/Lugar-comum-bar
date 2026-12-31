@@ -5,7 +5,7 @@
 
 // ====== CONFIGURAÇÃO ======
 const API_URL = ''; // endereço /exec do Apps Script; vazio = login e contato ficam escondidos
-const VERSAO_SITE = '0003';
+const VERSAO_SITE = '0004';
 const VERSAO_PLANILHA_PADRAO = '0001';
 const ESPERA_AUTO = 2600; // ms até ir para a próxima depois de acertar
 const POR_VEZ = 24; // cursos mostrados por vez
@@ -506,6 +506,7 @@ async function iniciaCursos(fixa) {
       ${fixa ? '' : `<label>Categoria <select id="f-cat"><option value="">Todas</option>${Object.keys(cats).map((k) => `<option value="${k}">${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
       ${orgs.length > 1 ? `<label>Escola <select id="f-org"><option value="">Todas</option>${orgs.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : ''}
       <label>Duração <select id="f-h"><option value="">Qualquer</option><option value="0-20">Até 20 horas</option><option value="21-60">De 21 a 60 horas</option><option value="61-999">Mais de 60 horas</option></select></label>
+      <button type="button" id="f-limpa" class="link f-limpa" hidden>Limpar filtros</button>
     </form>
     <p id="f-total" class="muted" role="status" aria-live="polite"></p><ul class="linhas"></ul><p class="mais"><button type="button" id="f-mais" class="sec">Mostrar mais cursos</button></p>`;
   const val = (s) => { const e = $(s, box); return e ? e.value : ''; };
@@ -519,11 +520,13 @@ async function iniciaCursos(fixa) {
     if (sem) $('#f-total', box).textContent += ` (${sem} sem duração informada ficam fora deste filtro)`;
     $('.linhas', box).innerHTML = l.slice(0, quantos).map((c) => linhaCurso(c, cats, !fixa)).join('');
     $('.mais', box).hidden = l.length <= quantos;
+    $('#f-limpa', box).hidden = !(q.length || cat || org || h.length === 2);
   }
   const p = new URLSearchParams(location.search).get('q');
   if (p) $('#f-q', box).value = p;
   box.querySelector('form').onsubmit = (ev) => ev.preventDefault();
   box.querySelector('form').oninput = () => { quantos = POR_VEZ; mostra(); };
+  $('#f-limpa', box).onclick = () => { box.querySelector('form').reset(); $('#f-q', box).value = ''; quantos = POR_VEZ; mostra(); $('#f-q', box).focus(); };
   $('#f-mais', box).onclick = () => { const antes = quantos; quantos += POR_VEZ; mostra(); const a = box.querySelectorAll('.curso-ir')[antes]; if (a) a.focus({ preventScroll: true }); };
   mostra();
 }

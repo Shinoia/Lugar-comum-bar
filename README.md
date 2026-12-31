@@ -1,6 +1,6 @@
 # Área de testes: Cursos (nome provisório)
 
-Projetos novos são testados aqui antes de ganhar repositório próprio. Teste atual: site que junta cursos grátis por categoria, com exercícios e gabarito, baseado no Bateu Gabarito, mas com visual próprio (verde fechado e a letra Esticada Luna Web, feita pela Luna a partir da Noto Sans, licença em `fontes/OFL.txt`). Logo só depois do nome.
+Projetos novos são testados aqui antes de ganhar repositório próprio. Teste atual: site que junta cursos grátis por categoria, com exercícios e gabarito, baseado no Bateu Gabarito, mas com visual próprio (verde fechado e a letra Krona One, licenças na pasta `fontes`). Logo só depois do nome.
 
 | Parte | Onde fica |
 |---|---|
@@ -12,6 +12,6 @@ Projetos novos são testados aqui antes de ganhar repositório próprio. Teste a
 
 Regras: só link oficial da escola; aula, apostila e prova de outras escolas não são copiadas, a não ser que a licença permita. Os exercícios são próprios.
 
-Versão: site 0003 · planilha 0001
+Versão: site 0004 · planilha 0001
 
 O antigo "Tenho Direito?" virou https://qualdireito.com.br. A última versão dele está no histórico, no commit 8c62cdd.
