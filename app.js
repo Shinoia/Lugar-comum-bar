@@ -5,7 +5,7 @@
 
 // ====== CONFIGURAÇÃO ======
 const API_URL = ''; // endereço /exec do Apps Script; vazio = login e contato ficam escondidos
-const VERSAO_SITE = '0001';
+const VERSAO_SITE = '0002';
 const VERSAO_PLANILHA_PADRAO = '0001';
 const ESPERA_AUTO = 2600; // ms até ir para a próxima depois de acertar
 const POR_VEZ = 24; // cursos mostrados por vez
@@ -249,7 +249,7 @@ function botaoInstalar() {
   const login = $('#login');
   if (login && !document.querySelector('header .instalar')) {
     const b = document.createElement('button');
-    b.className = 'instalar'; b.type = 'button'; b.textContent = '📲 Instalar app'; b.onclick = instalar;
+    b.className = 'instalar'; b.type = 'button'; b.textContent = 'Instalar app'; b.onclick = instalar;
     login.before(b);
   }
   document.querySelectorAll('[data-instalar]').forEach((b) => { b.hidden = false; b.onclick = instalar; });
@@ -484,17 +484,14 @@ function salvaProgresso() {
 }
 
 // ====== CURSOS ======
-function cartaoCurso(c, cats) {
+/** Um curso é uma linha da folha. comMateria: mostra a matéria (só no catálogo). */
+function linhaCurso(c, cats, comMateria) {
   const passou = c.prazo && c.prazo < hojeISO();
-  const f = [c.horas ? c.horas + ' horas' : 'Duração: veja na página', c.nivel || '', 'Grátis'].filter(Boolean);
-  return `<article class="curso">
-    <div class="cab"><span class="tag">${esc(cats[c.cat].nome)}</span></div>
-    <h3>${esc(c.nome)}</h3>
-    <p class="curso-org">${esc(c.org)}</p>
-    <p class="curso-fatos">${f.map((x) => `<span>${esc(x)}</span>`).join('')}</p>
-    ${c.prazo ? `<p class="curso-prazo${passou ? ' ruim' : ''}">${passou ? 'O prazo desta turma terminou. Veja na página se abriu outra.' : 'Concluir até ' + dataBR(c.prazo)}</p>` : ''}
-    <a class="h-btn curso-ir" href="${esc(c.link)}" target="_blank" rel="noopener">Abrir curso<span class="sr"> ${esc(c.nome)} (abre em outra aba)</span></a>
-  </article>`;
+  return `<li class="curso m-${c.cat}">
+    <div><h3>${esc(c.nome)}</h3><p class="curso-org">${comMateria ? `<span class="curso-mat">${esc(cats[c.cat].nome)}</span>` : ''}${esc(c.org)}</p></div>
+    <p class="curso-fatos"><b>${c.horas ? c.horas + ' horas' : 'Duração na página'}</b>${c.nivel ? `Nível ${esc(c.nivel.toLowerCase())}` : ''}${c.prazo ? (passou ? '<span class="ruim">Turma encerrada, veja se abriu outra</span>' : 'Concluir até ' + dataBR(c.prazo)) : ''}</p>
+    <a class="botao sec curso-ir" href="${esc(c.link)}" target="_blank" rel="noopener">Abrir curso<span class="sr"> ${esc(c.nome)} (abre em outra aba)</span></a>
+  </li>`;
 }
 
 /** Lista com busca e filtros. fixa = categoria da página ('' = todas). */
@@ -506,11 +503,11 @@ async function iniciaCursos(fixa) {
   const orgs = [...new Set(base.map((c) => c.org))].sort();
   box.innerHTML = `<form class="filtros" role="search">
       <label class="f-busca">Buscar curso <input id="f-q" type="search" autocomplete="off" placeholder="Ex.: inglês, cuidador, planilha"></label>
-      ${fixa ? '' : `<label>Categoria <select id="f-cat"><option value="">Todas</option>${Object.keys(cats).map((k) => `<option value="${k}">${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
+      ${fixa ? '' : `<label>Matéria <select id="f-cat"><option value="">Todas</option>${Object.keys(cats).map((k) => `<option value="${k}">${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
       ${orgs.length > 1 ? `<label>Escola <select id="f-org"><option value="">Todas</option>${orgs.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : ''}
       <label>Duração <select id="f-h"><option value="">Qualquer</option><option value="0-20">Até 20 horas</option><option value="21-60">De 21 a 60 horas</option><option value="61-999">Mais de 60 horas</option></select></label>
     </form>
-    <p id="f-total" class="muted" role="status" aria-live="polite"></p><div class="cursos"></div><p class="mais"><button type="button" id="f-mais" class="sec">Mostrar mais cursos</button></p>`;
+    <p id="f-total" class="muted" role="status" aria-live="polite"></p><ul class="linhas"></ul><p class="mais"><button type="button" id="f-mais" class="sec">Mostrar mais cursos</button></p>`;
   const val = (s) => { const e = $(s, box); return e ? e.value : ''; };
   const pal = base.map((c) => norm(c.nome + ' ' + c.org + ' ' + cats[c.cat].nome));
   let quantos = POR_VEZ;
@@ -520,7 +517,7 @@ async function iniciaCursos(fixa) {
     $('#f-total', box).textContent = l.length === 0 ? 'Nenhum curso com essa busca. Tente outra palavra ou tire um filtro.' : l.length === 1 ? '1 curso' : l.length + ' cursos';
     const sem = h.length === 2 ? base.filter((c) => !c.horas).length : 0;
     if (sem) $('#f-total', box).textContent += ` (${sem} sem duração informada ficam fora deste filtro)`;
-    $('.cursos', box).innerHTML = l.slice(0, quantos).map((c) => cartaoCurso(c, cats)).join('');
+    $('.linhas', box).innerHTML = l.slice(0, quantos).map((c) => linhaCurso(c, cats, !fixa)).join('');
     $('.mais', box).hidden = l.length <= quantos;
   }
   const p = new URLSearchParams(location.search).get('q');
@@ -540,7 +537,7 @@ function embaralha(q) {
 }
 function mostraExercicio(box, q, cats, o) {
   const alts = embaralha(q);
-  box.innerHTML = `<div class="cab"><span class="tag">${esc(cats[q.cat].nome)}</span></div>
+  box.innerHTML = `<div class="cab m-${q.cat}"><span class="tag">${esc(cats[q.cat].nome)}</span></div>
     <div class="ctx"><p>${esc(q.p)}</p></div>
     <div class="alts">${alts.map((a) => `<button type="button" class="alt" data-l="${a.l}"><b>${a.l}</b><span>${esc(a.t)}</span></button>`).join('')}</div>
     <div class="feed" role="status" aria-live="polite"></div>
@@ -569,7 +566,7 @@ async function iniciaExercicios(fixa) {
   const cats = c.categorias;
   let cat = fixa || new URLSearchParams(location.search).get('c') || '';
   if (!cats[cat]) cat = '';
-  box.innerHTML = `<div class="barra">${fixa ? '' : `<label>Categoria <select id="e-cat"><option value="">Todas misturadas</option>${Object.keys(cats).map((k) => `<option value="${k}"${k === cat ? ' selected' : ''}>${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
+  box.innerHTML = `<div class="barra">${fixa ? '' : `<label>Matéria <select id="e-cat"><option value="">Todas misturadas</option>${Object.keys(cats).map((k) => `<option value="${k}"${k === cat ? ' selected' : ''}>${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
     <div class="placar" role="status"></div></div><section class="questao"></section>`;
   const area = $('.questao', box);
   let fila = [];
@@ -597,10 +594,26 @@ async function iniciaExercicios(fixa) {
 }
 
 // ====== PÁGINA INICIAL ======
+async function abreFolha(folha, abas, m) {
+  let d; try { d = await dados('cursos'); } catch (e) { location.href = BASE + m + '/'; return; }
+  const l = d.cursos.filter((c) => c.cat === m);
+  folha.className = 'folha m-' + m;
+  abas.forEach((a) => { const on = a.dataset.m === m; a.classList.toggle('aberta', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+  folha.innerHTML = `<h2 class="folha-topo">${esc(d.categorias[m].nome)}</h2>
+    <p class="resumo">${esc(d.categorias[m].sobre)}</p>
+    <ul class="previa">${l.slice(0, 11).map((c) => `<li><a href="${esc(c.link)}" target="_blank" rel="noopener"><b>${esc(c.nome)}</b><span>${c.horas ? c.horas + ' horas' : ''}</span></a></li>`).join('')}</ul>
+    <p class="folha-ir"><a class="botao" href="${BASE + m}/">${l.length > 11 ? 'Ver os ' + l.length + ' cursos' : 'Abrir a matéria'}</a></p>`;
+}
 async function iniciaHome() {
   montaLogin(); rodape();
   const f = $('#h-busca');
   if (f) f.onsubmit = (ev) => { ev.preventDefault(); location.href = BASE + 'cursos/?q=' + encodeURIComponent(f.elements.q.value.trim()); };
+  // caderno: tocar numa divisória abre a folha dela (no celular, vai direto para a página da matéria)
+  const folha = $('.caderno .folha'), abas = document.querySelectorAll('.aba');
+  abas.forEach((a) => { a.onclick = (ev) => {
+    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || !folha.offsetWidth) return;
+    ev.preventDefault(); abreFolha(folha, abas, a.dataset.m);
+  }; });
   const box = $('#h-questao'); if (!box) return;
   try {
     const [d, c] = await Promise.all([dados('exercicios'), dados('cursos')]);

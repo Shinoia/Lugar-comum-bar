@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <script>try{["dalt","bv","contraste","disl","mov","ler","voz","alvos","tempo","libras"].forEach(function(k){localStorage.getItem("cs_a_"+k)==="1"&&document.documentElement.setAttribute("data-"+k,"")});var f=localStorage.getItem("cs_a_fonte");f&&f!=="1"&&document.documentElement.setAttribute("data-fonte",f);matchMedia("(prefers-reduced-motion: reduce)").matches&&localStorage.getItem("cs_a_mov")!=="0"&&document.documentElement.setAttribute("data-mov","")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#000000">
+<meta name="theme-color" content="#bfe3d6">
 <meta name="robots" content="noindex">
 <link rel="canonical" href="https://shinoia.github.io/Lugar-comum-bar/">
 <link rel="manifest" href="./manifest.webmanifest">
@@ -13,72 +13,65 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Cursos">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Cursos: cursos grátis por categoria</title>
-<meta name="description" content="193 cursos grátis de escolas conhecidas, separados por categoria, e exercícios com gabarito e explicação na hora.">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Cursos: cursos grátis por matéria</title>
+<meta name="description" content="193 cursos grátis de escolas conhecidas, separados em 12 matérias, e exercícios com gabarito e explicação na hora.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Cursos">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Cursos: cursos grátis por categoria">
-<meta property="og:description" content="193 cursos grátis de escolas conhecidas, separados por categoria, e exercícios com gabarito e explicação na hora.">
+<meta property="og:title" content="Cursos: cursos grátis por matéria">
+<meta property="og:description" content="193 cursos grátis de escolas conhecidas, separados em 12 matérias, e exercícios com gabarito e explicação na hora.">
 <meta property="og:url" content="https://shinoia.github.io/Lugar-comum-bar/">
-<meta property="og:image" content="https://shinoia.github.io/Lugar-comum-bar/og-cursos-1.jpg">
-<meta property="og:image:secure_url" content="https://shinoia.github.io/Lugar-comum-bar/og-cursos-1.jpg">
+<meta property="og:image" content="https://shinoia.github.io/Lugar-comum-bar/og-cursos-2.jpg">
+<meta property="og:image:secure_url" content="https://shinoia.github.io/Lugar-comum-bar/og-cursos-2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Cursos grátis, separados por categoria">
+<meta property="og:image:alt" content="Cursos grátis por matéria">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="./estilo.css?v=0001">
+<link rel="stylesheet" href="./estilo.css?v=0002">
 </head>
-<body class="home">
+<body>
 <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
 <header>
-  <a class="logo" href="./"><img src="./logo.svg" alt="" width="40" height="40">Cursos</a>
-  <nav aria-label="Menu"><a href="./cursos/">CATÁLOGO</a><a href="./exercicios/">EXERCÍCIOS</a></nav>
+  <a class="logo" href="./">Cursos</a>
+  <nav aria-label="Menu"><a href="./cursos/">Todos os cursos</a><a href="./exercicios/">Exercícios</a></nav>
   <div id="login"></div>
 </header>
-<section class="h-topo" id="conteudo" tabindex="-1">
-  <h1 class="sr">Qual curso você faz hoje?</h1>
-  <div class="vitrine" aria-hidden="true">
-    <div class="v-linha"><a class="pilula" href="idiomas/" tabindex="-1">IDIOMAS</a><span class="fio"></span><span class="v-txt cheia">QUAL</span></div>
-    <div class="v-linha dir"><span class="v-txt contorno">CURSO</span><span class="fio"></span><a class="pilula" href="informatica/" tabindex="-1">INFORMÁTICA</a></div>
-    <div class="v-linha"><a class="pilula" href="saude/" tabindex="-1">SAÚDE</a><span class="fio"></span><span class="v-txt inclinada">HOJE?</span></div>
-  </div>
-  <div class="h-texto">
-    <p class="h-sub">Cursos grátis de escolas conhecidas, separados por categoria. Escolha um, abra na página da escola e treine aqui com exercícios que mostram a certa na hora.</p>
-    <div class="h-acoes"><a class="h-btn" href="cursos/">Ver os cursos</a><a class="h-btn sec" href="exercicios/">Fazer exercícios</a></div>
-    <form class="busca-home" id="h-busca" role="search"><input name="q" type="search" autocomplete="off" aria-label="Buscar curso" placeholder="O que você quer aprender?"><button>Buscar</button></form>
-  </div>
-  <div class="cartao">
-    <div class="cartao-cab"><span class="pilula mini">Teste rápido</span><span class="fio"></span></div>
-    <div id="h-questao" class="cartao-corpo"><p class="muted">Separando uma questão…</p></div>
-  </div>
+<main id="conteudo" tabindex="-1">
+<section class="abre">
+  <h1>193 cursos grátis, separados por matéria</h1>
+  <div><p>Abra uma divisória do caderno, escolha o curso e estude no site da própria escola.</p>
+  <form class="busca-home" id="h-busca" role="search"><input name="q" type="search" autocomplete="off" aria-label="Buscar curso" placeholder="O que você quer aprender?"><button>Buscar</button></form></div>
 </section>
-<main class="h-main">
-  <section class="folhas" aria-label="Categorias"><h2>Escolha a categoria</h2>
-    <a class="folha" href="informatica/"><span class="folha-nome">Informática e Tecnologia</span><span class="folha-bolas" aria-hidden="true"><i class="b"></i><i></i><i></i><i></i></span><span class="folha-info">30 cursos e 5 exercícios</span></a>
-    <a class="folha" href="administracao/"><span class="folha-nome">Administração e Negócios</span><span class="folha-bolas" aria-hidden="true"><i></i><i class="b"></i><i></i><i></i></span><span class="folha-info">18 cursos e 5 exercícios</span></a>
-    <a class="folha" href="financas/"><span class="folha-nome">Finanças</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i class="b"></i><i></i></span><span class="folha-info">16 cursos e 5 exercícios</span></a>
-    <a class="folha" href="direito/"><span class="folha-nome">Direito e Cidadania</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i></i><i class="b"></i></span><span class="folha-info">6 cursos e 5 exercícios</span></a>
-    <a class="folha" href="saude/"><span class="folha-nome">Saúde</span><span class="folha-bolas" aria-hidden="true"><i class="b"></i><i></i><i></i><i></i></span><span class="folha-info">17 cursos e 5 exercícios</span></a>
-    <a class="folha" href="educacao/"><span class="folha-nome">Educação</span><span class="folha-bolas" aria-hidden="true"><i></i><i class="b"></i><i></i><i></i></span><span class="folha-info">33 cursos e 5 exercícios</span></a>
-    <a class="folha" href="idiomas/"><span class="folha-nome">Idiomas</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i class="b"></i><i></i></span><span class="folha-info">21 cursos e 5 exercícios</span></a>
-    <a class="folha" href="portugues/"><span class="folha-nome">Português e Matemática</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i></i><i class="b"></i></span><span class="folha-info">12 cursos e 5 exercícios</span></a>
-    <a class="folha" href="industria/"><span class="folha-nome">Indústria e Construção</span><span class="folha-bolas" aria-hidden="true"><i class="b"></i><i></i><i></i><i></i></span><span class="folha-info">6 cursos e 5 exercícios</span></a>
-    <a class="folha" href="alimentacao/"><span class="folha-nome">Alimentação e Beleza</span><span class="folha-bolas" aria-hidden="true"><i></i><i class="b"></i><i></i><i></i></span><span class="folha-info">12 cursos e 5 exercícios</span></a>
-    <a class="folha" href="agro/"><span class="folha-nome">Agro e Meio Ambiente</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i class="b"></i><i></i></span><span class="folha-info">19 cursos e 5 exercícios</span></a>
-    <a class="folha" href="comunicacao/"><span class="folha-nome">Comunicação e Artes</span><span class="folha-bolas" aria-hidden="true"><i></i><i></i><i></i><i class="b"></i></span><span class="folha-info">3 cursos e 5 exercícios</span></a>
-  </section>
-  <section class="passos" aria-label="Como funciona"><h2>Como funciona</h2><ol>
-    <li><b>Escolha o curso</b><span>Veja a duração, o prazo e a escola antes de abrir.</span></li>
-    <li><b>Faça na escola</b><span>A inscrição, as aulas e o certificado são no site da própria escola.</span></li>
-    <li><b>Treine aqui</b><span>Responda os exercícios da categoria. A resposta e a explicação aparecem na hora.</span></li>
-  </ol></section>
-  <section class="app-faixa"><img src="icones/icone-192.png" alt="" width="64" height="64"><div><h2>Leve no bolso</h2><p>Instale no celular, no tablet ou no computador. Abre com um toque, em tela cheia.</p></div><button class="h-btn" data-instalar hidden>Instalar app</button></section>
+<section class="caderno" aria-label="Matérias">
+  <div class="folha m-idiomas" aria-live="polite"><h2 class="folha-topo">Idiomas</h2><p class="resumo">Inglês, espanhol, Libras e português para estrangeiros.</p><ul class="previa"><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10463" target="_blank" rel="noopener"><b>Ensino de Português Brasileiro como Língua de Acolhimento</b><span>20 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10467" target="_blank" rel="noopener"><b>Espanhol 1</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10468" target="_blank" rel="noopener"><b>Espanhol 2</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10518" target="_blank" rel="noopener"><b>Inglês 1</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10520" target="_blank" rel="noopener"><b>Inglês 2</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10522" target="_blank" rel="noopener"><b>Inglês 3</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10524" target="_blank" rel="noopener"><b>Inglês 4</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10526" target="_blank" rel="noopener"><b>Inglês 5</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10528" target="_blank" rel="noopener"><b>Inglês 6</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10607" target="_blank" rel="noopener"><b>Inglês 7</b><span>30 horas</span></a></li><li><a href="https://moodle.ifrs.edu.br/course/view.php?id=10529" target="_blank" rel="noopener"><b>Inglês 8</b><span>30 horas</span></a></li></ul><p class="folha-ir"><a class="botao" href="idiomas/">Ver os 21 cursos</a></p></div>
+  <nav class="abas" aria-label="Divisórias">
+    <a class="aba m-informatica" data-m="informatica" href="informatica/">Informática e Tecnologia<span>30<span class="sr"> cursos</span></span></a>
+    <a class="aba m-administracao" data-m="administracao" href="administracao/">Administração e Negócios<span>18<span class="sr"> cursos</span></span></a>
+    <a class="aba m-financas" data-m="financas" href="financas/">Finanças<span>16<span class="sr"> cursos</span></span></a>
+    <a class="aba m-direito" data-m="direito" href="direito/">Direito e Cidadania<span>6<span class="sr"> cursos</span></span></a>
+    <a class="aba m-saude" data-m="saude" href="saude/">Saúde<span>17<span class="sr"> cursos</span></span></a>
+    <a class="aba m-educacao" data-m="educacao" href="educacao/">Educação<span>33<span class="sr"> cursos</span></span></a>
+    <a class="aba m-idiomas aberta" aria-current="true" data-m="idiomas" href="idiomas/">Idiomas<span>21<span class="sr"> cursos</span></span></a>
+    <a class="aba m-portugues" data-m="portugues" href="portugues/">Português e Matemática<span>12<span class="sr"> cursos</span></span></a>
+    <a class="aba m-industria" data-m="industria" href="industria/">Indústria e Construção<span>6<span class="sr"> cursos</span></span></a>
+    <a class="aba m-alimentacao" data-m="alimentacao" href="alimentacao/">Alimentação e Beleza<span>12<span class="sr"> cursos</span></span></a>
+    <a class="aba m-agro" data-m="agro" href="agro/">Agro e Meio Ambiente<span>19<span class="sr"> cursos</span></span></a>
+    <a class="aba m-comunicacao" data-m="comunicacao" href="comunicacao/">Comunicação e Artes<span>3<span class="sr"> cursos</span></span></a>
+  </nav>
+</section>
+<section class="baixo">
+  <div><h2>Teste o que você já sabe</h2><div id="h-questao" class="questao cartao-corpo"><p class="muted">Separando uma questão…</p></div></div>
+  <div><h2>Como usar</h2><ol class="passos">
+    <li>Escolha o curso e veja a duração e o prazo.</li>
+    <li>Faça a inscrição e as aulas no site da escola. O certificado também é com ela.</li>
+    <li>Volte aqui para treinar com os <a href="exercicios/">exercícios</a>. A resposta aparece na hora.</li></ol>
+  <div class="app-faixa"><p>Dá para instalar no celular ou no computador e abrir com um toque.</p><button class="sec" data-instalar hidden>Instalar app</button></div></div>
+</section>
 </main>
 <footer><a class="hub" href="#" data-contato>Contato</a> <a class="hub" href="./privacidade.html">Privacidade</a> <a class="hub" href="https://estudaevai.com.br/">Mais sites</a><p class="direitos">© 2026 Cursos. Todos os direitos reservados.</p><span id="versao"></span></footer>
-<script src="./app.js?v=0001"></script>
+<script src="./app.js?v=0002"></script>
 <script>CS.iniciaHome();</script>
 </body>
 </html>

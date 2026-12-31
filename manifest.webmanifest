@@ -1,15 +1,15 @@
 {
  "name": "Cursos",
  "short_name": "Cursos",
- "description": "Cursos grátis por categoria e exercícios com gabarito.",
+ "description": "Cursos grátis por matéria e exercícios com gabarito.",
  "lang": "pt-BR",
  "id": "./",
  "start_url": "./",
  "scope": "./",
  "display": "standalone",
  "orientation": "any",
- "background_color": "#000000",
- "theme_color": "#000000",
+ "background_color": "#bfe3d6",
+ "theme_color": "#bfe3d6",
  "categories": [
   "education"
  ],
