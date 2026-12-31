@@ -1,7 +1,7 @@
 /* BoraCurso — service worker (app instalável).
    Páginas e arquivos do site: busca na internet primeiro e guarda uma cópia;
    sem internet, usa a cópia. Só apaga cópias deste site (o endereço é dividido com outros). */
-const CACHE = 'cs-v0006';
+const CACHE = 'cs-v0007';
 const BASICOS = ["./", "estilo.css", "app.js", "dados/cursos.json", "dados/exercicios.json", "manifest.webmanifest", "fontes/krona-one-latin-400-normal.woff2", "fontes/noto-sans-latin-wght-normal.woff2", "icones/icone-192.png", "cursos/", "exercicios/", "informatica/", "administracao/", "financas/", "direito/", "saude/", "educacao/", "idiomas/", "portugues/", "industria/", "alimentacao/", "agro/", "comunicacao/", "dinheiro-da-casa/", "escrever-sem-erro/", "planilhas-do-zero/", "privacidade.html"];
 
 self.addEventListener('install', (e) => {

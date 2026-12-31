@@ -12,6 +12,6 @@ Projetos novos são testados aqui antes de ganhar repositório próprio. Teste a
 
 Regras: nada leva o aluno para outro site. Aula, apostila e prova de outras escolas não são copiadas, a não ser que a licença permita. As aulas e os exercícios atuais são próprios.
 
-Versão: site 0006 · planilha 0001
+Versão: site 0007 · planilha 0001
 
 O antigo "Tenho Direito?" virou https://qualdireito.com.br. A última versão dele está no histórico, no commit 8c62cdd.

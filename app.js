@@ -5,7 +5,7 @@
 
 // ====== CONFIGURAÇÃO ======
 const API_URL = ''; // endereço /exec do Apps Script; vazio = login e contato ficam escondidos
-const VERSAO_SITE = '0006';
+const VERSAO_SITE = '0007';
 const VERSAO_PLANILHA_PADRAO = '0001';
 const ESPERA_AUTO = 2600; // ms até ir para a próxima depois de acertar
 
@@ -545,7 +545,7 @@ async function iniciaCurso(slug) {
   }
   document.documentElement.classList.add('uma-aula');
   addEventListener('hashchange', () => { if (/^#aula-/.test(location.hash)) abre(true); });
-  marca(); abre(false);
+  marca(); abre(/^#aula-/.test(location.hash));
 }
 
 // ====== EXERCÍCIOS ======
