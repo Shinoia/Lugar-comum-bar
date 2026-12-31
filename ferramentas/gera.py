@@ -61,14 +61,14 @@ ACESS = open('ferramentas/_acess.txt', encoding='utf8').read().strip()
 def pagina(cam, titulo, desc, corpo, inicio, corpo_cls='', indexar=True):
     p = '../' if cam else './'
     menu = ''.join(f'<a href="{p}{h}/"{" class=ativo aria-current=page" if cam == h + "/" else ""}>{t}</a>' for h, t in (('cursos', 'Todos os cursos'), ('exercicios', 'Exercícios')))
-    og = ''.join(f'<meta property="og:{k}" content="{e(v)}">\n' for k, v in [('type', 'website'), ('site_name', NOME), ('locale', 'pt_BR'), ('title', titulo), ('description', desc), ('url', SITE + cam), ('image', SITE + 'og-cursos-2.jpg'), ('image:secure_url', SITE + 'og-cursos-2.jpg'), ('image:type', 'image/jpeg'), ('image:width', '1200'), ('image:height', '630'), ('image:alt', 'Cursos grátis por matéria')])
+    og = ''.join(f'<meta property="og:{k}" content="{e(v)}">\n' for k, v in [('type', 'website'), ('site_name', NOME), ('locale', 'pt_BR'), ('title', titulo), ('description', desc), ('url', SITE + cam), ('image', SITE + 'og-cursos-3.jpg'), ('image:secure_url', SITE + 'og-cursos-3.jpg'), ('image:type', 'image/jpeg'), ('image:width', '1200'), ('image:height', '630'), ('image:alt', 'Cursos grátis por categoria')])
     s = f'''<!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
 {ACESS}
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#bfe3d6">
+<meta name="theme-color" content="#0a3a2f">
 {'<meta name="robots" content="noindex">' if TESTE or not indexar else ''}
 <link rel="canonical" href="{SITE + cam}">
 <link rel="manifest" href="{p}manifest.webmanifest">
@@ -77,7 +77,7 @@ def pagina(cam, titulo, desc, corpo, inicio, corpo_cls='', indexar=True):
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="{NOME}">
-<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>{e(titulo)}</title>
 <meta name="description" content="{e(desc)}">
 {og}<meta name="twitter:card" content="summary_large_image">
@@ -93,7 +93,7 @@ def pagina(cam, titulo, desc, corpo, inicio, corpo_cls='', indexar=True):
 {corpo}
 <footer><a class="hub" href="#" data-contato>Contato</a> <a class="hub" href="{p}privacidade.html">Privacidade</a> <a class="hub" href="https://estudaevai.com.br/">Mais sites</a><p class="direitos">© {date.today().year} {NOME}. Todos os direitos reservados.</p><span id="versao"></span></footer>
 <script src="{p}app.js?v={V}"></script>
-{f'<script src="{p}contato.js?v={V}" data-api="{API}" data-site="cursos" data-fundo="#fff" data-texto="#17313b" data-cor="#b8165a" data-cor-texto="#fff"></script>' if API else ''}
+{f'<script src="{p}contato.js?v={V}" data-api="{API}" data-site="cursos" data-fundo="#fff" data-texto="#0d1f19" data-cor="#0a3a2f" data-cor-texto="#fff"></script>' if API else ''}
 <script>{inicio}</script>
 </body>
 </html>
@@ -104,35 +104,34 @@ def pagina(cam, titulo, desc, corpo, inicio, corpo_cls='', indexar=True):
 
 tot, totx = len(cursos), len(ex)
 plural = lambda n, s: f'{n} {s}' + ('' if n == 1 else 's')
-abas = ''.join(f'\n    <a class="aba m-{k}" data-m="{k}" href="{k}/"{" aria-current=true" if False else ""}>{e(v[0])}<span>{nc[k]}<span class="sr"> cursos</span></span></a>' for k, v in CATS.items())
-abas = abas.replace('class="aba m-idiomas"', 'class="aba m-idiomas aberta" aria-current="true"')
-prim = [c for c in cursos if c['cat'] == 'idiomas']
-previa = ''.join(f'<li><a href="{e(c["link"])}" target="_blank" rel="noopener"><b>{e(c["nome"])}</b><span>{str(c["horas"]) + " horas" if "horas" in c else ""}</span></a></li>' for c in prim[:11])
-pagina('', f'{NOME}: cursos grátis por matéria', f'{tot} cursos grátis de escolas conhecidas, separados em 12 matérias, e exercícios com gabarito e explicação na hora.', f'''<main id="conteudo" tabindex="-1">
+indice = ''.join(f'\n    <li><a href="{k}/">{e(v[0])}<span>{plural(nc[k], 'curso')}</span></a></li>' for k, v in CATS.items())
+pagina('', f'{NOME}: cursos grátis por categoria', f'{tot} cursos grátis de escolas conhecidas, em 12 categorias, e exercícios com gabarito e explicação na hora.', f'''<main id="conteudo" tabindex="-1">
 <section class="abre">
-  <h1>{tot} cursos grátis, separados por matéria</h1>
-  <div><p>Abra uma divisória do caderno, escolha o curso e estude no site da própria escola.</p>
-  <form class="busca-home" id="h-busca" role="search"><input name="q" type="search" autocomplete="off" aria-label="Buscar curso" placeholder="O que você quer aprender?"><button>Buscar</button></form></div>
+  <h1>{tot} cursos grátis. <span>Qual é o seu?</span></h1>
+  <p>Escolha o curso aqui e estude no site da própria escola. Sem pagar nada.</p>
+  <form class="busca-home" id="h-busca" role="search"><input name="q" type="search" autocomplete="off" aria-label="Buscar curso" placeholder="O que você quer aprender?"><button>Buscar</button></form>
 </section>
-<section class="caderno" aria-label="Matérias">
-  <div class="folha m-idiomas" aria-live="polite"><h2 class="folha-topo">Idiomas</h2><p class="resumo">{e(CATS['idiomas'][1])}</p><ul class="previa">{previa}</ul><p class="folha-ir"><a class="botao" href="idiomas/">Ver os {nc['idiomas']} cursos</a></p></div>
-  <nav class="abas" aria-label="Divisórias">{abas}
-  </nav>
+<section class="indice"><h2>Escolha a categoria</h2>
+  <ul>{indice}
+  </ul>
 </section>
-<section class="baixo">
-  <div><h2>Teste o que você já sabe</h2><div id="h-questao" class="questao cartao-corpo"><p class="muted">Separando uma questão…</p></div></div>
-  <div><h2>Como usar</h2><ol class="passos">
+<section class="treino">
+  <div><h2>Teste o que você já sabe</h2><p>A certa e a explicação aparecem assim que você responde.</p><a class="botao" href="exercicios/">Fazer todos os exercícios</a></div>
+  <div id="h-questao" class="questao"><p class="muted">Separando uma questão…</p></div>
+</section>
+<section class="como"><h2>Como funciona</h2>
+  <div><ol class="passos">
     <li>Escolha o curso e veja a duração e o prazo.</li>
     <li>Faça a inscrição e as aulas no site da escola. O certificado também é com ela.</li>
-    <li>Volte aqui para treinar com os <a href="exercicios/">exercícios</a>. A resposta aparece na hora.</li></ol>
-  <div class="app-faixa"><p>Dá para instalar no celular ou no computador e abrir com um toque.</p><button class="sec" data-instalar hidden>Instalar app</button></div></div>
+    <li>Volte aqui para treinar com os exercícios da categoria.</li></ol>
+  <div class="app-faixa"><p>Instale no celular ou no computador e abra com um toque.</p><button class="sec" data-instalar hidden>Instalar app</button></div></div>
 </section>
 </main>''', 'CS.iniciaHome();')
-FOLHA = lambda m, h1, corpo: f'<main id="conteudo" tabindex="-1" class="pagina m-{m}">\n<div class="capa"><h1>{h1}</h1></div>\n<div class="miolo">\n{corpo}\n</div>\n</main>'
+FOLHA = lambda m, h1, corpo: f'<main id="conteudo" tabindex="-1">\n<div class="capa"><h1>{h1}</h1></div>\n<div class="miolo">\n{corpo}\n</div>\n</main>'
 NOTA_C = '<p class="nota">Cada curso é da escola escrita na linha dele. Este site não tem vínculo com elas: confira horas, vagas, prazo e certificado na página do curso.</p>'
 NOTA_E = '<p class="nota">Exercícios escritos para este site, para treinar o assunto. Não são as provas dos cursos.</p>'
-pagina('cursos/', f'Todos os cursos | {NOME}', f'Busque entre {tot} cursos grátis por assunto, matéria, escola e duração.', FOLHA('todas', 'Todos os cursos', f'<p class="lead">Todos grátis, pela internet. Busque pelo assunto ou use os filtros.</p>\n<div id="lista-cursos"><p class="muted">Carregando os cursos…</p></div>\n{NOTA_C}'), "CS.iniciaCursos('');")
-pagina('exercicios/', f'Exercícios com gabarito | {NOME}', f'{totx} exercícios com gabarito e explicação na hora, em 12 matérias.', FOLHA('todas', 'Exercícios', f'<p class="lead">Escolha a matéria ou faça todas misturadas. A certa e a explicação aparecem assim que você responde.</p>\n<div id="exercicios"><p class="muted">Carregando os exercícios…</p></div>\n{NOTA_E}'), "CS.iniciaExercicios('');")
+pagina('cursos/', f'Todos os cursos | {NOME}', f'Busque entre {tot} cursos grátis por assunto, categoria, escola e duração.', FOLHA('todas', 'Todos os cursos', f'<p class="lead">Todos grátis, pela internet. Busque pelo assunto ou use os filtros.</p>\n<div id="lista-cursos"><p class="muted">Carregando os cursos…</p></div>\n{NOTA_C}'), "CS.iniciaCursos('');")
+pagina('exercicios/', f'Exercícios com gabarito | {NOME}', f'{totx} exercícios com gabarito e explicação na hora, em 12 categorias.', FOLHA('todas', 'Exercícios', f'<p class="lead">Escolha a categoria ou faça todas misturadas. A certa e a explicação aparecem assim que você responde.</p>\n<div id="exercicios"><p class="muted">Carregando os exercícios…</p></div>\n{NOTA_E}'), "CS.iniciaExercicios('');")
 for k, (n, d) in CATS.items():
     pagina(k + '/', f'{n}: cursos grátis | {NOME}', f'{d} {plural(nc[k], "curso")} grátis e {plural(ne[k], "exercício")} com gabarito.', FOLHA(k, e(n), f'''<p class="lead">{e(d)}</p>
 <p class="pulo"><a href="#exerc">Ir para os {plural(ne[k], 'exercício')}</a></p>
@@ -146,9 +145,9 @@ s = open('privacidade.html', encoding='utf8').read().replace('"../', '"./'); ope
 pags = [''] + ['cursos/', 'exercicios/'] + [k + '/' for k in CATS] + ['privacidade.html']
 open('sitemap.xml', 'w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + ''.join(f'  <url><loc>{SITE + p}</loc><lastmod>{date.today()}</lastmod></url>\n' for p in pags) + '</urlset>\n')
 open('robots.txt', 'w').write(f'User-agent: *\nAllow: /\n\nSitemap: {SITE}sitemap.xml\n')
-json.dump({'name': NOME, 'short_name': NOME, 'description': 'Cursos grátis por matéria e exercícios com gabarito.', 'lang': 'pt-BR', 'id': './', 'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'any', 'background_color': '#bfe3d6', 'theme_color': '#bfe3d6', 'categories': ['education'],
+json.dump({'name': NOME, 'short_name': NOME, 'description': 'Cursos grátis por categoria e exercícios com gabarito.', 'lang': 'pt-BR', 'id': './', 'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'any', 'background_color': '#0a3a2f', 'theme_color': '#0a3a2f', 'categories': ['education'],
   'icons': [{'src': f'icones/icone-{m}{t}.png', 'sizes': f'{t}x{t}', 'type': 'image/png', 'purpose': u} for m, u in (('', 'any'), ('maskable-', 'maskable')) for t in (192, 512)]}, open('manifest.webmanifest', 'w', encoding='utf8'), ensure_ascii=False, indent=1)
-sw = open('ferramentas/_sw.js', encoding='utf8').read().replace('@@V@@', V).replace('@@P@@', json.dumps(['./', 'estilo.css', 'app.js', 'dados/cursos.json', 'dados/exercicios.json', 'manifest.webmanifest', 'fontes/young-serif-latin-400-normal.woff2', 'fontes/figtree-latin-wght-normal.woff2', 'icones/icone-192.png'] + pags[1:]))
+sw = open('ferramentas/_sw.js', encoding='utf8').read().replace('@@V@@', V).replace('@@P@@', json.dumps(['./', 'estilo.css', 'app.js', 'dados/cursos.json', 'dados/exercicios.json', 'manifest.webmanifest', 'fontes/esticada-luna-web.woff2', 'fontes/noto-sans-latin-wght-normal.woff2', 'icones/icone-192.png'] + pags[1:]))
 open('sw.js', 'w', encoding='utf8').write(sw)
 open('404.html', 'w', encoding='utf8').write(open('ferramentas/_404.html', encoding='utf8').read().replace('@@RAIZ@@', RAIZ).replace('@@NOME@@', NOME))
 print(tot, 'cursos', nc, totx, 'exercícios', 'v' + V)

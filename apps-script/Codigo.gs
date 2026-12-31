@@ -5,7 +5,7 @@
  * Os cursos e os exercícios ficam no site. A planilha guarda contas, placar, contato e o LOG.
  */
 const VERSAO_PLANILHA = '0001';
-const VERSAO_SITE = '0002';
+const VERSAO_SITE = '0003';
 const SITE_NOME = 'Cursos';
 const SITE_URL = 'https://shinoia.github.io/Lugar-comum-bar/';
 const REMETENTE = 'cursos@estudaevai.com.br';

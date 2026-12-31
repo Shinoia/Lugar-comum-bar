@@ -5,7 +5,7 @@
 
 // ====== CONFIGURAÇÃO ======
 const API_URL = ''; // endereço /exec do Apps Script; vazio = login e contato ficam escondidos
-const VERSAO_SITE = '0002';
+const VERSAO_SITE = '0003';
 const VERSAO_PLANILHA_PADRAO = '0001';
 const ESPERA_AUTO = 2600; // ms até ir para a próxima depois de acertar
 const POR_VEZ = 24; // cursos mostrados por vez
@@ -484,7 +484,7 @@ function salvaProgresso() {
 }
 
 // ====== CURSOS ======
-/** Um curso é uma linha da folha. comMateria: mostra a matéria (só no catálogo). */
+/** Um curso é uma linha da lista. comMateria: mostra a categoria (só no catálogo). */
 function linhaCurso(c, cats, comMateria) {
   const passou = c.prazo && c.prazo < hojeISO();
   return `<li class="curso m-${c.cat}">
@@ -503,7 +503,7 @@ async function iniciaCursos(fixa) {
   const orgs = [...new Set(base.map((c) => c.org))].sort();
   box.innerHTML = `<form class="filtros" role="search">
       <label class="f-busca">Buscar curso <input id="f-q" type="search" autocomplete="off" placeholder="Ex.: inglês, cuidador, planilha"></label>
-      ${fixa ? '' : `<label>Matéria <select id="f-cat"><option value="">Todas</option>${Object.keys(cats).map((k) => `<option value="${k}">${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
+      ${fixa ? '' : `<label>Categoria <select id="f-cat"><option value="">Todas</option>${Object.keys(cats).map((k) => `<option value="${k}">${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
       ${orgs.length > 1 ? `<label>Escola <select id="f-org"><option value="">Todas</option>${orgs.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : ''}
       <label>Duração <select id="f-h"><option value="">Qualquer</option><option value="0-20">Até 20 horas</option><option value="21-60">De 21 a 60 horas</option><option value="61-999">Mais de 60 horas</option></select></label>
     </form>
@@ -566,7 +566,7 @@ async function iniciaExercicios(fixa) {
   const cats = c.categorias;
   let cat = fixa || new URLSearchParams(location.search).get('c') || '';
   if (!cats[cat]) cat = '';
-  box.innerHTML = `<div class="barra">${fixa ? '' : `<label>Matéria <select id="e-cat"><option value="">Todas misturadas</option>${Object.keys(cats).map((k) => `<option value="${k}"${k === cat ? ' selected' : ''}>${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
+  box.innerHTML = `<div class="barra">${fixa ? '' : `<label>Categoria <select id="e-cat"><option value="">Todas misturadas</option>${Object.keys(cats).map((k) => `<option value="${k}"${k === cat ? ' selected' : ''}>${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
     <div class="placar" role="status"></div></div><section class="questao"></section>`;
   const area = $('.questao', box);
   let fila = [];
@@ -594,26 +594,10 @@ async function iniciaExercicios(fixa) {
 }
 
 // ====== PÁGINA INICIAL ======
-async function abreFolha(folha, abas, m) {
-  let d; try { d = await dados('cursos'); } catch (e) { location.href = BASE + m + '/'; return; }
-  const l = d.cursos.filter((c) => c.cat === m);
-  folha.className = 'folha m-' + m;
-  abas.forEach((a) => { const on = a.dataset.m === m; a.classList.toggle('aberta', on); if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
-  folha.innerHTML = `<h2 class="folha-topo">${esc(d.categorias[m].nome)}</h2>
-    <p class="resumo">${esc(d.categorias[m].sobre)}</p>
-    <ul class="previa">${l.slice(0, 11).map((c) => `<li><a href="${esc(c.link)}" target="_blank" rel="noopener"><b>${esc(c.nome)}</b><span>${c.horas ? c.horas + ' horas' : ''}</span></a></li>`).join('')}</ul>
-    <p class="folha-ir"><a class="botao" href="${BASE + m}/">${l.length > 11 ? 'Ver os ' + l.length + ' cursos' : 'Abrir a matéria'}</a></p>`;
-}
 async function iniciaHome() {
   montaLogin(); rodape();
   const f = $('#h-busca');
   if (f) f.onsubmit = (ev) => { ev.preventDefault(); location.href = BASE + 'cursos/?q=' + encodeURIComponent(f.elements.q.value.trim()); };
-  // caderno: tocar numa divisória abre a folha dela (no celular, vai direto para a página da matéria)
-  const folha = $('.caderno .folha'), abas = document.querySelectorAll('.aba');
-  abas.forEach((a) => { a.onclick = (ev) => {
-    if (ev.ctrlKey || ev.metaKey || ev.shiftKey || !folha.offsetWidth) return;
-    ev.preventDefault(); abreFolha(folha, abas, a.dataset.m);
-  }; });
   const box = $('#h-questao'); if (!box) return;
   try {
     const [d, c] = await Promise.all([dados('exercicios'), dados('cursos')]);

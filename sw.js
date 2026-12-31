@@ -1,8 +1,8 @@
 /* Cursos — service worker (app instalável).
    Páginas e arquivos do site: busca na internet primeiro e guarda uma cópia;
    sem internet, usa a cópia. Só apaga cópias deste site (o endereço é dividido com outros). */
-const CACHE = 'cs-v0002';
-const BASICOS = ["./", "estilo.css", "app.js", "dados/cursos.json", "dados/exercicios.json", "manifest.webmanifest", "fontes/young-serif-latin-400-normal.woff2", "fontes/figtree-latin-wght-normal.woff2", "icones/icone-192.png", "cursos/", "exercicios/", "informatica/", "administracao/", "financas/", "direito/", "saude/", "educacao/", "idiomas/", "portugues/", "industria/", "alimentacao/", "agro/", "comunicacao/", "privacidade.html"];
+const CACHE = 'cs-v0003';
+const BASICOS = ["./", "estilo.css", "app.js", "dados/cursos.json", "dados/exercicios.json", "manifest.webmanifest", "fontes/esticada-luna-web.woff2", "fontes/noto-sans-latin-wght-normal.woff2", "icones/icone-192.png", "cursos/", "exercicios/", "informatica/", "administracao/", "financas/", "direito/", "saude/", "educacao/", "idiomas/", "portugues/", "industria/", "alimentacao/", "agro/", "comunicacao/", "privacidade.html"];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASICOS)).then(() => self.skipWaiting()));
