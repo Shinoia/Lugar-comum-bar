@@ -1,0 +1,59 @@
+# Dinheiro da casa|financas|Organize as contas, entenda os juros e saia do aperto.
+== Para onde vai o dinheiro
+Antes de cortar gasto, descubra quais são. Durante um mês, anote tudo o que entra e tudo o que sai, até o café.
+Depois, separe os gastos em dois grupos:
+|Grupo|Como é|Exemplos
+|Fixo|Vem todo mês, com valor parecido|Aluguel, internet, escola
+|Variável|Muda conforme o uso|Mercado, lazer, transporte
+O resultado do mês é a conta mais importante: o que entrou menos o que saiu. Se deu positivo, sobrou. Se deu negativo, faltou, e alguém vai cobrar essa diferença com juros.
+> Exemplo: entraram R$ 2.500 e saíram R$ 2.300. Sobraram R$ 200.
+? Entraram R$ 3.000 e saíram R$ 3.150. O que aconteceu no mês?|Faltaram R$ 150|Sobraram R$ 150|Faltaram R$ 3.150|Ficou no zero|3.000 menos 3.150 dá 150 negativos: faltou dinheiro.
+? Qual destes é um gasto fixo?|Aluguel|Passeio no domingo|Presente de aniversário|Lanche na rua|O aluguel vem todo mês, com o mesmo valor ou quase.
+? Qual é o primeiro passo para organizar as contas?|Anotar tudo o que entra e sai|Cancelar todos os gastos|Pedir um empréstimo|Trocar de banco|Sem saber para onde o dinheiro vai, não dá para decidir o que cortar.
+== Montar o orçamento
+Orçamento é decidir antes para onde o dinheiro vai. Monte nesta ordem:
+* Primeiro, o que mantém a casa: moradia, comida, água, luz, remédio e transporte para o trabalho.
+* Depois, as dívidas, para não crescerem.
+* Em seguida, uma quantia para guardar, mesmo pequena.
+* Por último, o resto.
+Não esqueça as contas que vêm uma vez por ano, como material escolar e imposto do carro. Divida o valor por 12 e guarde um pouco por mês.
+> Exemplo: uma conta de R$ 600 em janeiro vira R$ 50 por mês, porque 600 dividido por 12 é 50.
+No fim do mês, compare o que você planejou com o que gastou. Se uma parte estoura sempre, o plano está irreal: ajuste o número ou o hábito.
+? Uma conta anual custa R$ 960. Quanto guardar por mês para pagar?|R$ 80|R$ 96|R$ 120|R$ 60|960 dividido por 12 meses dá 80.
+? No orçamento, o que vem primeiro?|Moradia e comida|Lazer|Roupa nova|Assinatura de filmes|Primeiro entra o que mantém a casa funcionando.
+? O gasto com mercado passa do planejado todo mês. O que fazer?|Rever o valor planejado ou o hábito de compra|Parar de anotar|Esconder a diferença|Pagar sempre com cartão|O orçamento serve para comparar e ajustar, não para dar certo de primeira.
+== Entender os juros
+Juros são o preço de usar o dinheiro dos outros. Se você pega R$ 100 e paga R$ 110 um mês depois, os R$ 10 são os juros: 10% ao mês.
+Para achar a porcentagem, multiplique o valor pela taxa e divida por 100. Exemplo: 5% de R$ 400 é 400 vezes 5, dividido por 100: R$ 20.
+Nos juros compostos, a taxa do mês seguinte cai em cima do total, com os juros anteriores dentro. Por isso a dívida acelera. Veja R$ 1.000 a 10% ao mês, sem pagar nada:
+|Mês|Juros do mês|Total
+|1|R$ 100|R$ 1.100
+|2|R$ 110|R$ 1.210
+|3|R$ 121|R$ 1.331
+> Repare: em três meses, foram R$ 331 de juros, e não R$ 300.
+? Quanto é 5% de R$ 200?|R$ 10|R$ 5|R$ 20|R$ 100|200 vezes 5 é 1.000. Dividido por 100, dá 10.
+? Uma dívida de R$ 500 cresce 10% ao mês. Quanto fica depois de 2 meses sem pagar?|R$ 605|R$ 600|R$ 550|R$ 510|No primeiro mês vai a 550. No segundo, soma 55, que é 10% de 550: 605.
+? Por que nos juros compostos a dívida cresce cada vez mais rápido?|Porque os juros entram na conta do mês seguinte|Porque a taxa dobra todo mês|Porque o banco cobra duas vezes|Porque o valor inicial aumenta sozinho|A taxa é a mesma, mas incide sobre um total que já tem juros dentro.
+== À vista ou parcelado
+Parcela pequena esconde o preço final. Antes de aceitar, multiplique: número de parcelas vezes o valor de cada uma. Depois, compare com o preço à vista.
+> Exemplo: um fogão custa R$ 900 à vista ou 12 parcelas de R$ 95. No parcelado, são R$ 1.140, ou seja, R$ 240 a mais.
+No empréstimo e no financiamento, olhe o CET, o Custo Efetivo Total. Ele junta juros, tarifas, impostos e seguros numa taxa só. É por ele que se compara uma oferta com outra, e não só pela taxa de juros do anúncio.
+Três perguntas antes de parcelar:
+* Eu preciso disso agora ou posso juntar e pagar à vista?
+* A soma de todas as minhas parcelas ainda cabe no mês?
+* Vou continuar pagando depois que o produto acabar?
+? Uma TV custa 10 parcelas de R$ 180. Qual é o preço final?|R$ 1.800|R$ 180|R$ 1.080|R$ 1.980|10 vezes 180 é 1.800.
+? O que é o CET de um empréstimo?|O custo total, com juros, tarifas, impostos e seguros|Só a taxa de juros|O valor da primeira parcela|O nome do contrato|CET é Custo Efetivo Total: serve para comparar ofertas.
+? À vista custa R$ 500. Parcelado, são 6 vezes de R$ 100. Quanto você paga a mais?|R$ 100|R$ 600|R$ 50|Nada|6 vezes 100 é 600. A diferença para 500 é 100.
+== Sair da dívida e guardar
+Faça a lista de todas as dívidas com três informações: quanto falta, qual a taxa de juros e se está atrasada. Primeiro vêm as que mantêm a casa: aluguel ou prestação, água e luz. Entre as outras, a de juros mais altos é a que mais cresce.
+Cartão de crédito e cheque especial costumam estar entre os juros mais caros. Pagar só o mínimo da fatura deixa o resto rendendo juros contra você.
+Ao negociar:
+* Ofereça uma parcela que cabe no seu mês, não a que o atendente sugere.
+* Peça o valor total do acordo, e não só o da parcela.
+* Só pague depois de receber o acordo por escrito, e confira o nome de quem vai receber.
+Com as contas em dia, comece a reserva de emergência: dinheiro separado para imprevistos, num lugar seguro e fácil de sacar. Comece com pouco e aumente até cobrir alguns meses de gastos.
+> Exemplo: guardando R$ 50 por mês, em um ano são R$ 600, sem contar o rendimento.
+? Tirando contas essenciais, qual dívida costuma ser melhor pagar primeiro?|A de juros mais altos|A mais antiga, sempre|A de nome mais conhecido|A de parcela mais bonita|É a que mais cresce a cada mês.
+? O que fazer antes de pagar um acordo de dívida?|Receber o acordo por escrito e conferir quem recebe|Pagar logo para garantir|Mandar a senha do banco|Aceitar a primeira oferta|O acordo por escrito protege você, e conferir quem recebe evita golpe.
+? Para que serve a reserva de emergência?|Cobrir imprevistos sem fazer dívida|Trocar de celular todo ano|Pagar a festa do mês|Emprestar aos amigos|Ela fica guardada para o que não dá para prever, como um conserto ou a perda do emprego.

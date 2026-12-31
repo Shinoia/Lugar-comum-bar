@@ -1,0 +1,61 @@
+# Escrever sem erro|portugues|As dúvidas que mais aparecem em mensagem, prova e currículo.
+== Mas ou mais, mal ou mau
+São parecidos no som e diferentes no sentido. Dá para acertar trocando a palavra por outra.
+|Palavra|Troque por|Exemplo
+|mas|porém|Estudei, mas não passei.
+|mais|menos|Quero mais café.
+|mal|bem|Dormi mal.
+|mau|bom|Ele é um mau motorista.
+Se a troca fizer sentido, é essa a palavra. "Estudei, porém não passei" funciona, então é "mas". "Quero menos café" funciona, então é "mais".
+> Guarde assim: mal é o contrário de bem. Mau é o contrário de bom.
+? Complete: "Queria ir, ___ choveu."|mas|mais|mal|mau|Troque por porém: "Queria ir, porém choveu". Então é mas.
+? Complete: "Ele acordou de ___ humor."|mau|mal|mas|mais|O contrário é bom humor. Então é mau.
+? Qual frase está certa?|Ela cantou mal hoje.|Ela cantou mau hoje.|Ela cantou mas alto.|Ela é uma mal cantora.|O contrário é "cantou bem", então é mal.
+== Os quatro porquês
+|Forma|Quando usar|Exemplo
+|por que|Pergunta, ou quando dá para dizer "por qual motivo"|Por que você saiu?
+|por quê|No fim da frase, antes do ponto|Você saiu por quê?
+|porque|Resposta ou explicação; troque por "pois"|Saí porque estava tarde.
+|porquê|Quando é o nome do motivo; vem com "o" ou "um"|Não sei o porquê da saída.
+A pergunta pode estar escondida no meio da frase: "Não sei por que ela saiu". Aqui dá para dizer "por qual motivo ela saiu", então fica separado.
+> Guarde assim: perguntou, separa. Respondeu, junta. Foi para o fim, ganha acento. Tem "o" antes, junta e ganha acento.
+? Complete: "___ você não veio?"|Por que|Porque|Por quê|Porquê|É pergunta e está no começo: separado e sem acento.
+? Complete: "Não vim ___ estava doente."|porque|por que|por quê|porquê|É explicação. Dá para trocar por "pois".
+? Complete: "Ele foi embora e ninguém sabe o ___."|porquê|porque|por que|por quê|Tem "o" antes: é o nome do motivo, junto e com acento.
+== Crase sem medo
+Crase é a junção de dois "a": o "a" que o verbo pede e o "a" que acompanha a palavra feminina. No papel, vira à.
+O teste é trocar a palavra feminina por uma masculina. Se aparecer "ao", tem crase. Se aparecer só "a" ou "o", não tem.
+> Teste: "Vou à escola" vira "Vou ao colégio". Apareceu "ao", então tem crase. "Visitei a escola" vira "Visitei o colégio". Não apareceu "ao", então não tem.
+Não vai crase:
+* Antes de palavra masculina: andar a pé, venda a prazo.
+* Antes de verbo: começou a chover.
+* Entre palavras repetidas: cara a cara, dia a dia.
+Vai crase nas horas exatas: a aula começa às 8 horas. E em expressões femininas como à noite, à tarde e às vezes.
+? Qual frase está certa?|Vou à padaria.|Vou à pé.|Comecei à estudar.|Ficaram cara à cara.|Troque por mercado: "Vou ao mercado". Apareceu "ao", então tem crase.
+? Complete: "A loja abre ___ 9 horas."|às|as|a|há|Hora marcada leva crase: às 9 horas.
+? Por que "começou a chover" não tem crase?|Porque chover é verbo|Porque chover é feminino|Porque a frase é curta|Porque está no passado|Antes de verbo não existe o segundo "a", então não há crase.
+== A vírgula no lugar certo
+A vírgula não serve para marcar a respiração. Ela separa partes da frase.
+Use vírgula para:
+* Separar itens de uma lista: comprei arroz, feijão e café.
+* Chamar alguém: Maria, venha cá.
+* Separar uma explicação no meio: São Paulo, a maior cidade do país, não para.
+* Antes de mas, porém e portanto: tentei, mas não deu.
+Nunca separe quem faz a ação da própria ação. Em "Os alunos da noite chegaram cedo", não entra vírgula depois de "noite", mesmo que você pare para respirar.
+> Repare na diferença: "Vamos comer, gente" chama as pessoas para comer. Sem a vírgula, a frase muda de sentido.
+? Qual frase está certa?|Os professores da escola fizeram a prova.|Os professores da escola, fizeram a prova.|Os professores, da escola fizeram a prova.|Os professores da escola fizeram, a prova.|Não se separa quem faz a ação do verbo, nem o verbo do que completa ele.
+? Onde vai a vírgula em "João feche a porta", quando alguém fala com João?|Depois de João|Depois de feche|Depois de a|Não vai vírgula|João está sendo chamado: "João, feche a porta".
+? Qual frase usa a vírgula do jeito certo?|Estudei bastante, mas errei uma.|Estudei, bastante mas errei uma.|Estudei bastante mas, errei uma.|Estudei bastante mas errei, uma.|A vírgula vem antes do mas.
+== Há ou a, onde ou aonde
+"Há" vem do verbo haver. Use quando fala de tempo que já passou ou quando dá para trocar por "faz" ou "existe". Para tempo que ainda vai chegar ou para distância, use "a".
+|Frase|Por quê
+|Moro aqui há dez anos.|Faz dez anos
+|Há vagas.|Existem vagas
+|Volto daqui a dois dias.|Ainda vai acontecer
+|Fica a cinco quilômetros.|Distância
+"Há" já indica passado. Por isso, "há dois anos atrás" repete a ideia: escreva "há dois anos" ou "dois anos atrás".
+"Onde" é o lugar em que algo está. "Aonde" é o lugar para o qual alguém vai.
+> Exemplo: "Onde você mora?" e "Aonde você vai?". Quem vai, vai a algum lugar: a + onde.
+? Complete: "Trabalho nesta empresa ___ três anos."|há|a|à|ah|Dá para trocar por "faz três anos". É tempo passado: há.
+? Complete: "A prova será daqui ___ uma semana."|a|há|à|ha|Ainda vai acontecer, então é "a", sem h e sem crase.
+? Qual frase está certa?|Aonde você vai amanhã?|Onde você vai amanhã?|Aonde você mora?|Aonde está a chave?|Quem vai, vai a algum lugar: aonde. Para morar e estar, use onde.

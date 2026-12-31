@@ -1,0 +1,59 @@
+# Planilhas do zero|informatica|Some, calcule e organize no Excel ou no Google Planilhas.
+== Linhas, colunas e células
+Uma planilha é uma folha cheia de quadradinhos. Cada quadradinho se chama célula e guarda uma coisa só: um texto, um número ou uma conta.
+As colunas têm letras (A, B, C) e as linhas têm números (1, 2, 3). O endereço da célula junta os dois, primeiro a letra: a célula B3 fica na coluna B, linha 3.
+|Endereço|Onde fica
+|A1|Coluna A, linha 1
+|B3|Coluna B, linha 3
+|D10|Coluna D, linha 10
+Para falar de várias células de uma vez, use dois-pontos. O intervalo A1:A5 quer dizer "da célula A1 até a A5", ou seja, 5 células.
+> Faça agora: abra uma planilha em branco, clique na célula B3 e escreva seu nome. Aperte Enter para confirmar.
+? Qual é o endereço da célula que fica na coluna C, linha 7?|C7|7C|C:7|CC7|Primeiro vem a letra da coluna, depois o número da linha: C7.
+? Quantas células existem no intervalo B2:B6?|5|4|6|2|São B2, B3, B4, B5 e B6. A primeira e a última também contam.
+? O que identifica as colunas numa planilha?|Letras|Números|Cores|Símbolos|As colunas usam letras (A, B, C) e as linhas usam números (1, 2, 3).
+== Contas simples
+Toda conta começa com o sinal de igual. Sem ele, a planilha acha que você só escreveu um texto.
+|Conta|Sinal|Exemplo
+|Somar|+|=10+5
+|Diminuir|-|=10-5
+|Multiplicar|*|=10*5
+|Dividir|/|=10/5
+O melhor é usar o endereço da célula no lugar do número. Se A2 vale 4 e B2 vale 25, a fórmula =A2*B2 mostra 100. Mudou o valor de A2, o resultado muda sozinho.
+A ordem das contas é a mesma da escola: primeiro multiplicação e divisão, depois soma e subtração. Para mudar a ordem, use parênteses.
+> Exemplo: =2+3*4 dá 14, porque 3*4 vem primeiro. Já =(2+3)*4 dá 20.
+? Com qual sinal começa toda fórmula?|=|+|*|/|O igual avisa a planilha de que ali tem uma conta.
+? A2 vale 6 e B2 vale 10. Quanto mostra a fórmula =A2*B2?|60|16|610|4|O asterisco multiplica: 6 vezes 10 é 60.
+? Quanto dá a fórmula =10+2*5?|20|60|17|100|A multiplicação vem primeiro: 2 vezes 5 é 10. Depois, 10 mais 10 é 20.
+== Somar, média, maior e menor
+Função é uma conta pronta que já tem nome. Você escreve o igual, o nome da função e, entre parênteses, quais células ela deve usar.
+|Função|O que faz
+|=SOMA(B2:B5)|Soma todos os valores
+|=MÉDIA(B2:B5)|Soma e divide pela quantidade
+|=MÁXIMO(B2:B5)|Mostra o maior valor
+|=MÍNIMO(B2:B5)|Mostra o menor valor
+Imagine as vendas de quatro dias em B2 até B5: 100, 200, 300 e 400. A soma dá 1.000, a média dá 250, o maior é 400 e o menor é 100.
+> Dica: em vez de digitar B2:B5, escreva =SOMA( e arraste o mouse por cima das células. O endereço aparece sozinho.
+? As células C1, C2 e C3 valem 5, 10 e 15. Quanto dá =SOMA(C1:C3)?|30|10|15|20|5 + 10 + 15 = 30.
+? As células C1, C2 e C3 valem 5, 10 e 15. Quanto dá =MÉDIA(C1:C3)?|10|30|15|5|A soma é 30. Dividida por 3 valores, dá 10.
+? Você quer achar a venda mais alta do mês. Qual função usa?|MÁXIMO|MÉDIA|SOMA|MÍNIMO|MÁXIMO mostra o maior valor do intervalo.
+== Copiar a fórmula sem errar
+Quando você copia uma fórmula para a linha de baixo, os endereços andam junto. Se C2 tem =A2*B2, ao copiar para C3 ela vira =A3*B3. É isso que deixa a planilha rápida: você escreve uma vez e copia para a lista toda.
+Para copiar, clique na célula, segure o quadradinho do canto de baixo, à direita, e arraste.
+Às vezes um endereço precisa ficar parado, como uma taxa que está só na célula E1. Para travar, coloque cifrão antes da letra e do número: $E$1.
+> Exemplo: em C2, a fórmula =B2*$E$1. Copiada para C3, vira =B3*$E$1. O B andou, o E1 ficou.
+No Excel para Windows, a tecla F4 coloca os cifrões para você enquanto digita o endereço.
+? A célula C2 tem a fórmula =A2+B2. Ao copiar para C3, como ela fica?|=A3+B3|=A2+B2|=B2+C2|=A3+B2|Descendo uma linha, os números dos endereços aumentam 1.
+? Como escrever o endereço E1 para ele não mudar ao copiar?|$E$1|E1$|#E1|(E1)|O cifrão antes da letra e do número trava a coluna e a linha.
+? D2 tem =B2*$F$1. Ao copiar para D5, como ela fica?|=B5*$F$1|=B5*$F$4|=B2*$F$1|=E2*$F$1|Desceu três linhas: B2 vira B5. O $F$1 está travado e não muda.
+== A função SE e a lista organizada
+A função SE faz uma pergunta e escolhe a resposta. Ela tem três partes, separadas por ponto e vírgula: a pergunta, o que mostrar se for verdade e o que mostrar se não for.
+> Exemplo: =SE(B2>=7;"Aprovado";"Recuperação"). Se a nota em B2 for 7 ou mais, aparece Aprovado. Se for menor, aparece Recuperação.
+Repare que o texto fica entre aspas e o número não.
+Para a lista funcionar bem, siga três regras:
+* Um assunto por coluna: data em uma, descrição em outra, valor em outra.
+* Um registro por linha, sem linha vazia no meio.
+* Título de cada coluna só na primeira linha.
+Com a lista assim, você pode usar o filtro para ver só uma parte e a classificação para pôr em ordem. As duas opções ficam no menu Dados.
+? B2 vale 5. O que mostra =SE(B2>=7;"Aprovado";"Recuperação")?|Recuperação|Aprovado|5|7|5 não é maior nem igual a 7, então aparece a segunda resposta.
+? Numa fórmula, como se escreve um texto?|Entre aspas|Entre parênteses|Com cifrão|Com igual no fim|O texto vai entre aspas, como em "Aprovado". Número vai sem aspas.
+? Qual jeito de montar a lista ajuda o filtro a funcionar?|Uma linha para cada registro, sem linhas vazias|Vários registros na mesma célula|Uma linha vazia entre os registros|O título repetido em todas as linhas|A lista contínua, com um registro por linha, é entendida inteira pelo filtro.

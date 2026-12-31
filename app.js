@@ -5,10 +5,9 @@
 
 // ====== CONFIGURAÇÃO ======
 const API_URL = ''; // endereço /exec do Apps Script; vazio = login e contato ficam escondidos
-const VERSAO_SITE = '0005';
+const VERSAO_SITE = '0006';
 const VERSAO_PLANILHA_PADRAO = '0001';
 const ESPERA_AUTO = 2600; // ms até ir para a próxima depois de acertar
-const POR_VEZ = 24; // cursos mostrados por vez
 
 const BASE = new URL('.', document.currentScript.src).href;
 const ESTADOS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal',
@@ -459,8 +458,6 @@ function dados(nome) {
   guardados[nome] = guardados[nome] || fetch(url('dados/' + nome + '.json?v=' + VERSAO_SITE)).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); });
   return guardados[nome];
 }
-const hojeISO = () => new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Sao_Paulo' });
-const dataBR = (d) => d.split('-').reverse().join('/');
 
 // ====== PROGRESSO DOS EXERCÍCIOS ======
 // { "id da pergunta": 1 acertou | 2 errou }; o id vem do texto da pergunta e não muda se a ordem mudar
@@ -484,51 +481,71 @@ function salvaProgresso() {
 }
 
 // ====== CURSOS ======
-/** Um curso é uma linha da lista. comMateria: mostra a categoria (só no catálogo). */
+/** A aula está feita quando todas as perguntas dela foram respondidas. */
+const aulaFeita = (a) => { const p = progresso(); return a.q.every((q) => p[q.id]); };
+const feitas = (c) => c.aulas.filter(aulaFeita).length;
 function linhaCurso(c, cats, comMateria) {
-  const passou = c.prazo && c.prazo < hojeISO();
+  const n = feitas(c), t = c.aulas.length, rot = n === 0 ? 'Começar' : n < t ? 'Continuar' : 'Rever';
   return `<li class="curso m-${c.cat}">
-    <div><h3>${esc(c.nome)}</h3><p class="curso-org">${comMateria ? `<span class="curso-mat">${esc(cats[c.cat].nome)}</span>` : ''}${esc(c.org)}</p></div>
-    <p class="curso-fatos"><b>${c.horas ? c.horas + ' horas' : 'Duração na página'}</b>${c.nivel ? `Nível ${esc(c.nivel.toLowerCase())}` : ''}${c.prazo ? (passou ? '<span class="ruim">Turma encerrada, veja se abriu outra</span>' : 'Concluir até ' + dataBR(c.prazo)) : ''}</p>
-    <a class="botao sec curso-ir" href="${esc(c.link)}" target="_blank" rel="noopener">Abrir curso<span class="sr"> ${esc(c.nome)} (abre em outra aba)</span></a>
+    <div><h3>${esc(c.nome)}</h3><p class="curso-org">${comMateria ? `<span class="curso-mat">${esc(cats[c.cat].nome)}</span>` : ''}${esc(c.sobre)}</p></div>
+    <p class="curso-fatos"><b>${t} aulas</b>${n ? (n === t ? '<span class="ok">✔ Curso feito</span>' : n + (n === 1 ? ' feita' : ' feitas')) : c.aulas.reduce((x, a) => x + a.q.length, 0) + ' perguntas'}</p>
+    <a class="botao curso-ir" href="${BASE + c.slug}/">${rot}<span class="sr"> o curso ${esc(c.nome)}</span></a>
   </li>`;
 }
 
-/** Lista com busca e filtros. fixa = categoria da página ('' = todas). */
+/** fixa = categoria da página ('' = todas). A busca só aparece quando a lista fica grande. */
 async function iniciaCursos(fixa) {
-  montaLogin(); rodape();
+  montaLogin(() => location.reload()); rodape();
   const box = $('#lista-cursos');
   let d; try { d = await dados('cursos'); } catch (e) { box.innerHTML = '<p>Não deu para carregar os cursos. Atualize a página.</p>'; return; }
-  const cats = d.categorias, base = d.cursos.filter((c) => !fixa || c.cat === fixa);
-  const orgs = [...new Set(base.map((c) => c.org))].sort();
-  box.innerHTML = `<form class="filtros" role="search">
-      <label class="f-busca">Buscar curso <input id="f-q" type="search" autocomplete="off" placeholder="Ex.: inglês, cuidador, planilha"></label>
-      ${fixa ? '' : `<label>Categoria <select id="f-cat"><option value="">Todas</option>${Object.keys(cats).map((k) => `<option value="${k}">${esc(cats[k].nome)}</option>`).join('')}</select></label>`}
-      ${orgs.length > 1 ? `<label>Escola <select id="f-org"><option value="">Todas</option>${orgs.map((o) => `<option>${esc(o)}</option>`).join('')}</select></label>` : ''}
-      <label>Duração <select id="f-h"><option value="">Qualquer</option><option value="0-20">Até 20 horas</option><option value="21-60">De 21 a 60 horas</option><option value="61-999">Mais de 60 horas</option></select></label>
-      <button type="button" id="f-limpa" class="link f-limpa" hidden>Limpar filtros</button>
-    </form>
-    <p id="f-total" class="muted" role="status" aria-live="polite"></p><ul class="linhas"></ul><p class="mais"><button type="button" id="f-mais" class="sec">Mostrar mais cursos</button></p>`;
-  const val = (s) => { const e = $(s, box); return e ? e.value : ''; };
-  const pal = base.map((c) => norm(c.nome + ' ' + c.org + ' ' + cats[c.cat].nome));
-  let quantos = POR_VEZ;
-  function mostra() {
-    const q = norm(val('#f-q')).split(/\s+/).filter(Boolean), cat = val('#f-cat'), org = val('#f-org'), h = val('#f-h').split('-').map(Number);
-    const l = base.filter((c, i) => q.every((p) => pal[i].includes(p)) && (!cat || c.cat === cat) && (!org || c.org === org) && (h.length < 2 || (c.horas && c.horas >= h[0] && c.horas <= h[1])));
-    $('#f-total', box).textContent = l.length === 0 ? 'Nenhum curso com essa busca. Tente outra palavra ou tire um filtro.' : l.length === 1 ? '1 curso' : l.length + ' cursos';
-    const sem = h.length === 2 ? base.filter((c) => !c.horas).length : 0;
-    if (sem) $('#f-total', box).textContent += ` (${sem} sem duração informada ficam fora deste filtro)`;
-    $('.linhas', box).innerHTML = l.slice(0, quantos).map((c) => linhaCurso(c, cats, !fixa)).join('');
-    $('.mais', box).hidden = l.length <= quantos;
-    $('#f-limpa', box).hidden = !(q.length || cat || org || h.length === 2);
-  }
-  const p = new URLSearchParams(location.search).get('q');
-  if (p) $('#f-q', box).value = p;
-  box.querySelector('form').onsubmit = (ev) => ev.preventDefault();
-  box.querySelector('form').oninput = () => { quantos = POR_VEZ; mostra(); };
-  $('#f-limpa', box).onclick = () => { box.querySelector('form').reset(); $('#f-q', box).value = ''; quantos = POR_VEZ; mostra(); $('#f-q', box).focus(); };
-  $('#f-mais', box).onclick = () => { const antes = quantos; quantos += POR_VEZ; mostra(); const a = box.querySelectorAll('.curso-ir')[antes]; if (a) a.focus({ preventScroll: true }); };
+  const base = d.cursos.filter((c) => !fixa || c.cat === fixa);
+  box.innerHTML = `${base.length > 8 ? '<div class="filtros"><label>Buscar curso <input id="f-q" type="search" autocomplete="off"></label></div><p id="f-total" class="muted" role="status"></p>' : ''}<ul class="linhas"></ul>`;
+  const mostra = () => {
+    const q = norm($('#f-q', box) ? $('#f-q', box).value : '').split(/\s+/).filter(Boolean);
+    const l = base.filter((c) => { const t = norm([c.nome, c.sobre, d.categorias[c.cat].nome, ...c.aulas.map((a) => a.t)].join(' ')); return q.every((p) => t.includes(p)); });
+    $('.linhas', box).innerHTML = l.map((c) => linhaCurso(c, d.categorias, !fixa)).join('');
+    if ($('#f-total', box)) $('#f-total', box).textContent = l.length ? l.length + (l.length === 1 ? ' curso' : ' cursos') : 'Nenhum curso com essa busca. Tente outra palavra.';
+  };
+  if ($('#f-q', box)) $('#f-q', box).oninput = mostra;
   mostra();
+}
+
+/** Página de um curso: uma aula por vez, com as perguntas no fim. O texto já está na página. */
+async function iniciaCurso(slug) {
+  montaLogin(() => location.reload()); rodape();
+  const secoes = [...document.querySelectorAll('.aula')], links = [...document.querySelectorAll('.aulas a')];
+  let d; try { d = await dados('cursos'); } catch (e) { document.querySelectorAll('.aula .questao').forEach((x) => { x.innerHTML = '<p>Não deu para carregar as perguntas. Atualize a página.</p>'; }); return; }
+  const c = d.cursos.find((x) => x.slug === slug);
+  const marca = () => {
+    c.aulas.forEach((a, i) => { $('.feita', links[i]).hidden = !aulaFeita(a); });
+    const n = feitas(c); $('#c-prog').textContent = n ? `Você fez ${n} de ${c.aulas.length} aulas.` : `${c.aulas.length} aulas.`;
+  };
+  function perguntas(i) {
+    const box = $('.questao', secoes[i]), qs = c.aulas[i].q, ultima = i === c.aulas.length - 1;
+    const fim = (foco) => {
+      const p = progresso(), a = qs.filter((q) => p[q.id] === 1).length, falta = c.aulas.findIndex((x) => !aulaFeita(x));
+      box.innerHTML = `<div class="vazio"><p class="ctx">${feitas(c) === c.aulas.length ? 'Você terminou o curso' : 'Aula feita'}</p><p>Acertou ${a} de ${qs.length} nesta aula.</p><p class="dois">${!ultima ? `<a class="botao" href="#aula-${i + 2}">Próxima aula</a>` : falta >= 0 ? `<a class="botao" href="#aula-${falta + 1}">Ir para a aula que falta</a>` : `<a class="botao" href="${BASE}cursos/">Escolher outro curso</a>`}<button type="button" class="sec">Refazer as perguntas</button></p></div>`;
+      $('button', box).onclick = () => { const n = progresso(); qs.forEach((q) => { delete n[q.id]; }); ls.set(chaveProg(), n); salvaProgresso(); marca(); perguntas(i); };
+      if (foco) $('.botao', box).focus({ preventScroll: true });
+    };
+    const proxima = (foco) => {
+      const p = progresso(), k = qs.findIndex((q) => !p[q.id]);
+      if (k < 0) { fim(foco); return; }
+      mostraExercicio(box, qs[k], d.categorias, { proxima: () => proxima(true), respondeu: marca, rotulo: `Pergunta ${k + 1} de ${qs.length}`, semPular: true });
+    };
+    proxima(false);
+  }
+  function abre(rola) {
+    const m = /^#aula-(\d+)$/.exec(location.hash), falta = c.aulas.findIndex((a) => !aulaFeita(a));
+    const i = m && secoes[m[1] - 1] ? m[1] - 1 : Math.max(falta, 0);
+    secoes.forEach((s, j) => { s.hidden = j !== i; });
+    links.forEach((l, j) => { if (j === i) l.setAttribute('aria-current', 'true'); else l.removeAttribute('aria-current'); });
+    perguntas(i);
+    if (rola) { secoes[i].scrollIntoView(); $('h2', secoes[i]).focus({ preventScroll: true }); }
+  }
+  document.documentElement.classList.add('uma-aula');
+  addEventListener('hashchange', () => { if (/^#aula-/.test(location.hash)) abre(true); });
+  marca(); abre(false);
 }
 
 // ====== EXERCÍCIOS ======
@@ -540,11 +557,11 @@ function embaralha(q) {
 }
 function mostraExercicio(box, q, cats, o) {
   const alts = embaralha(q);
-  box.innerHTML = `<div class="cab m-${q.cat}"><span class="tag">${esc(cats[q.cat].nome)}</span></div>
+  box.innerHTML = `<div class="cab m-${q.cat}"><span class="tag">${esc(o.rotulo || cats[q.cat].nome)}</span></div>
     <div class="ctx"><p>${esc(q.p)}</p></div>
     <div class="alts">${alts.map((a) => `<button type="button" class="alt" data-l="${a.l}"><b>${a.l}</b><span>${esc(a.t)}</span></button>`).join('')}</div>
     <div class="feed" role="status" aria-live="polite"></div>
-    <div class="acoes"><button type="button" class="link pular">Pular</button><button type="button" class="prox" hidden>Próxima ›</button></div>`;
+    <div class="acoes"><button type="button" class="link pular"${o.semPular ? ' hidden' : ''}>Pular</button><button type="button" class="prox" hidden>Próxima ›</button></div>`;
   let timer = null;
   const segue = () => { clearTimeout(timer); o.proxima(); };
   $('.pular', box).onclick = segue; $('.prox', box).onclick = segue;
@@ -598,9 +615,7 @@ async function iniciaExercicios(fixa) {
 
 // ====== PÁGINA INICIAL ======
 async function iniciaHome() {
-  montaLogin(); rodape();
-  const f = $('#h-busca');
-  if (f) f.onsubmit = (ev) => { ev.preventDefault(); location.href = BASE + 'cursos/?q=' + encodeURIComponent(f.elements.q.value.trim()); };
+  iniciaCursos('');
   const box = $('#h-questao'); if (!box) return;
   try {
     const [d, c] = await Promise.all([dados('exercicios'), dados('cursos')]);
@@ -609,4 +624,4 @@ async function iniciaHome() {
   } catch (e) { box.innerHTML = '<p class="muted">Não deu para carregar a questão agora.</p>'; }
 }
 
-window.CS = { iniciaHome, iniciaCursos, iniciaExercicios, iniciaPagina() { montaLogin(); rodape(); } };
+window.CS = { iniciaHome, iniciaCursos, iniciaCurso, iniciaExercicios, iniciaPagina() { montaLogin(); rodape(); } };

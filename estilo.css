@@ -1,4 +1,4 @@
-/* Cursos: títulos na Krona One (escolha do Shino), texto em Noto Sans. Verde fechado, branco e quase mais nada. */
+/* BoraCurso: títulos na Krona One (escolha do Shino), texto em Noto Sans. Verde fechado, branco e quase mais nada. */
 @font-face{font-family:"Krona One";src:url(fontes/krona-one-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Noto Sans";src:url(fontes/noto-sans-latin-wght-normal.woff2) format("woff2");font-weight:100 900;font-display:swap}
 :root{--verde:#0a3a2f;--verde2:#0f5443;--claro:#a9e3c6;--fundo:#fff;--leve:#e9f0ec;--linha:#c3d1ca;--tinta:#0d1f19;--suave:#4c6058;--certo:#0b6b3f;--certof:#dff3e7;--erro:#b3261e;--errof:#fbe6e4;
@@ -41,21 +41,17 @@ input::placeholder{color:#5b6f67;opacity:1}
 .abre h1{font-size:clamp(2.05rem,6.7vw,5.7rem);line-height:1.14;letter-spacing:-.055em}
 .abre h1 span{display:block;color:var(--claro)}
 .abre p{font-size:clamp(1.05rem,1.6vw,1.3rem);max-width:46ch;margin-top:24px}
-.busca-home{display:flex;margin-top:28px;max-width:760px}
-.busca-home input{flex:1;min-width:0;min-height:62px;padding:0 20px;font-size:1.12rem;border:0;border-radius:3px 0 0 3px}
-.busca-home button{min-height:62px;padding:0 30px;border-radius:0 3px 3px 0;background:var(--claro);border-color:var(--claro);color:var(--verde);font-weight:700}
-.busca-home button:hover{background:#fff;border-color:#fff}
 
 /* categorias: índice grande, duas colunas */
 .indice{padding:clamp(44px,6vw,80px) var(--lado) 0}
 .indice h2,.treino h2,.como h2{font-size:clamp(1.6rem,3.4vw,2.6rem)}
-.indice ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:56px}
-.indice li{border-top:2px solid var(--tinta)}
-.indice a{height:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:92px;padding:14px 0;color:var(--tinta);text-decoration:none;font-family:var(--titulo);font-weight:400;font-size:clamp(1rem,1.7vw,1.28rem);line-height:1.3;letter-spacing:-.04em}
-.indice a small{display:block;font:400 .97rem/1.4 var(--texto);letter-spacing:0;color:var(--suave);margin-top:4px}
-.indice a span{flex:none;font:400 1rem/1 var(--texto);letter-spacing:0;color:var(--suave)}
-.indice a:hover{background:var(--verde);color:#fff;box-shadow:-16px 0 0 var(--verde),16px 0 0 var(--verde)}
-.indice a:hover span,.indice a:hover small{color:#fff}
+.indice>ul{list-style:none;margin:26px 0 0;padding:0;display:grid;grid-template-rows:repeat(6,auto);grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:56px}
+.indice>ul>li{border-top:2px solid var(--tinta)}
+.indice>ul a{height:100%;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:92px;padding:14px 0;color:var(--tinta);text-decoration:none;font-family:var(--titulo);font-weight:400;font-size:clamp(1rem,1.7vw,1.28rem);line-height:1.3;letter-spacing:-.04em}
+.indice>ul a small{display:block;font:400 .97rem/1.4 var(--texto);letter-spacing:0;color:var(--suave);margin-top:4px}
+.indice>ul a span{flex:none;font:400 1rem/1 var(--texto);letter-spacing:0;color:var(--suave)}
+.indice>ul a:hover{background:var(--verde);color:#fff;box-shadow:-16px 0 0 var(--verde),16px 0 0 var(--verde)}
+.indice>ul a:hover span,.indice>ul a:hover small{color:#fff}
 
 /* treino */
 .treino{margin-top:clamp(56px,7vw,96px);background:var(--leve);padding:clamp(44px,6vw,80px) var(--lado);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:32px 64px;align-items:start}
@@ -88,6 +84,34 @@ input::placeholder{color:#5b6f67;opacity:1}
 .curso-fatos b{display:block;font-weight:600}
 .curso-fatos .ruim{color:var(--erro)}
 .mais{text-align:center;padding-top:28px}
+
+.abre .botao{margin-top:28px;min-height:58px;padding:0 30px;background:var(--claro);border-color:var(--claro);color:var(--verde);font-weight:700}
+.abre .botao:hover{background:#fff;border-color:#fff}
+.indice #lista-cursos{margin-top:26px}
+.aviso{background:var(--leve);border-left:6px solid var(--verde);padding:16px 22px;max-width:760px}
+
+/* curso: índice das aulas ao lado do texto */
+.curso-corpo{display:grid;grid-template-columns:280px minmax(0,760px);gap:32px 64px;align-items:start}
+.aulas{position:sticky;top:96px}
+.aulas ol{list-style:none;margin:0;padding:0;counter-reset:a}
+.aulas li{counter-increment:a;border-top:1px solid var(--linha)}
+.aulas a{display:flex;gap:12px;padding:12px 10px;color:var(--tinta);text-decoration:none;line-height:1.35}
+.aulas a::before{content:counter(a);font-weight:700;color:var(--verde2)}
+.aulas a:hover{background:var(--leve)}
+.aulas [aria-current]{background:var(--verde)!important;color:#fff;font-weight:600}.aulas [aria-current]::before,.aulas [aria-current] .feita{color:var(--claro)}
+.feita{margin-left:auto;color:var(--certo);font-weight:700}
+.aula{scroll-margin-top:90px}.aula h2{margin:4px 0 18px!important;outline:0}
+.aula>p,.aula>ul,.aula>.rola{margin:0 0 18px;max-width:66ch}
+.aula>.tag{margin:0}
+.aula>ul{padding-left:1.3em}.aula>ul li{padding:3px 0}
+.aula h3{font:700 1.3rem/1.3 var(--texto);margin:36px 0 14px}
+.rola{overflow-x:auto}
+.aula table{border-collapse:collapse;width:100%}
+.aula th,.aula td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--linha)}
+.aula th{border-bottom:2px solid var(--tinta)}
+.exemplo{background:var(--leve);padding:16px 20px}
+.questao .vazio p{margin-bottom:12px}
+@media (max-width:900px){.curso-corpo{grid-template-columns:minmax(0,1fr)}.aulas{position:static}.aulas a{padding:10px}}
 
 /* exercício */
 .barra{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;padding-bottom:18px}
@@ -195,18 +219,17 @@ html[data-bv][data-fonte="3"]{font-size:165%}
 .caixa small.msg.ok{color:var(--certo)}
 [data-contraste] .treino,[data-contraste] .abre,[data-contraste] .capa{background:#000!important;color:#fff!important}
 [data-contraste] .abre h1 span,[data-contraste] .indice a,[data-contraste] .curso-org,[data-contraste] .curso-mat,[data-contraste] .tag,[data-contraste] footer *{color:#ffd400!important}
-[data-contraste] .indice a span,[data-contraste] .curso-fatos{color:#fff!important}
+[data-contraste] .indice>ul a span,[data-contraste] .curso-fatos{color:#fff!important}
 [data-contraste] .capa{border-bottom:2px solid #fff}
 
 @media (max-width:820px){
   .treino,.passos{grid-template-columns:minmax(0,1fr)}
-  .indice ul{display:block}.indice a{min-height:80px;font-size:1.02rem}
+  .indice>ul{display:block}.indice>ul a{min-height:80px;font-size:1.02rem}
 }
 @media (max-width:680px){
   :root{--lado:18px}
   header{padding-top:8px;padding-bottom:8px;gap:4px 20px}header nav{gap:4px 16px}header nav a{font-size:.97rem}header .instalar,header nav .aqui{display:none}.logo{font-size:1.1rem}
-  .busca-home button{padding:0 18px}.busca-home input{padding:0 14px;font-size:1rem}
-  .curso{grid-template-columns:minmax(0,1fr)}.curso-ir{margin-top:8px;width:100%}.curso-fatos b{display:inline;margin-right:14px}
+    .curso{grid-template-columns:minmax(0,1fr)}.curso-ir{margin-top:8px;width:100%}.curso-fatos b{display:inline;margin-right:14px}
   .filtros{display:grid;grid-template-columns:1fr 1fr;gap:12px 10px;padding:16px!important}.filtros .f-busca,.filtros .f-limpa,.filtros label:nth-child(4){grid-column:1/-1}
   .questao{padding:20px 16px}
   footer{padding-bottom:80px}footer .direitos{margin-left:0;flex-basis:100%}#versao{text-align:left}
@@ -214,5 +237,7 @@ html[data-bv][data-fonte="3"]{font-size:165%}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.ac-flut,.pular-conteudo,.filtros{display:none}}
 .dois{display:flex;flex-wrap:wrap;gap:12px}
-.indice a b{font-weight:400;min-width:0}
+.indice>ul a b{font-weight:400;min-width:0}
 .filtros .f-limpa{flex:none}
+
+[data-contraste] .exemplo,[data-contraste] .aviso,[data-contraste] .aulas [aria-current]{background:#000!important;border:2px solid #fff}
