@@ -5,9 +5,10 @@
 
 // ====== CONFIGURAÇÃO ======
 const API_URL = ''; // endereço /exec do Apps Script; vazio = login e contato ficam escondidos
-const VERSAO_SITE = '0007';
+const VERSAO_SITE = '0008';
 const VERSAO_PLANILHA_PADRAO = '0001';
 const ESPERA_AUTO = 2600; // ms até ir para a próxima depois de acertar
+const POR_VEZ = 24; // cursos mostrados por vez
 
 const BASE = new URL('.', document.currentScript.src).href;
 const ESTADOS = { AC: 'Acre', AL: 'Alagoas', AP: 'Amapá', AM: 'Amazonas', BA: 'Bahia', CE: 'Ceará', DF: 'Distrito Federal',
@@ -494,19 +495,22 @@ function linhaCurso(c, cats, comMateria) {
 }
 
 /** fixa = categoria da página ('' = todas). A busca só aparece quando a lista fica grande. */
-async function iniciaCursos(fixa) {
+async function iniciaCursos(fixa, maximo) {
   montaLogin(() => location.reload()); rodape();
   const box = $('#lista-cursos');
   let d; try { d = await dados('cursos'); } catch (e) { box.innerHTML = '<p>Não deu para carregar os cursos. Atualize a página.</p>'; return; }
   const base = d.cursos.filter((c) => !fixa || c.cat === fixa);
-  box.innerHTML = `${base.length > 8 ? '<div class="filtros"><label>Buscar curso <input id="f-q" type="search" autocomplete="off"></label></div><p id="f-total" class="muted" role="status"></p>' : ''}<ul class="linhas"></ul>`;
+  box.innerHTML = `${!maximo && base.length > 8 ? '<div class="filtros"><label>Buscar curso <input id="f-q" type="search" autocomplete="off"></label></div><p id="f-total" class="muted" role="status"></p>' : ''}<ul class="linhas"></ul>${maximo ? (base.length > maximo ? `<p class="mais"><a class="botao sec" href="${BASE}cursos/">Ver todos os cursos</a></p>` : '') : '<p class="mais" hidden><button type="button" class="sec">Mostrar mais cursos</button></p>'}`;
+  let quantos = POR_VEZ;
   const mostra = () => {
     const q = norm($('#f-q', box) ? $('#f-q', box).value : '').split(/\s+/).filter(Boolean);
     const l = base.filter((c) => { const t = norm([c.nome, c.sobre, d.categorias[c.cat].nome, ...c.aulas.map((a) => a.t)].join(' ')); return q.every((p) => t.includes(p)); });
-    $('.linhas', box).innerHTML = l.map((c) => linhaCurso(c, d.categorias, !fixa)).join('');
+    $('.linhas', box).innerHTML = l.slice(0, maximo || quantos).map((c) => linhaCurso(c, d.categorias, !fixa)).join('');
     if ($('#f-total', box)) $('#f-total', box).textContent = l.length ? l.length + (l.length === 1 ? ' curso' : ' cursos') : 'Nenhum curso com essa busca. Tente outra palavra.';
+    if ($('.mais', box)) $('.mais', box).hidden = l.length <= quantos;
   };
-  if ($('#f-q', box)) $('#f-q', box).oninput = mostra;
+  if ($('#f-q', box)) $('#f-q', box).oninput = () => { quantos = POR_VEZ; mostra(); };
+  if (!maximo) $('.mais button', box).onclick = () => { quantos += POR_VEZ; mostra(); };
   mostra();
 }
 
@@ -615,7 +619,7 @@ async function iniciaExercicios(fixa) {
 
 // ====== PÁGINA INICIAL ======
 async function iniciaHome() {
-  iniciaCursos('');
+  iniciaCursos('', 6);
   const box = $('#h-questao'); if (!box) return;
   try {
     const [d, c] = await Promise.all([dados('exercicios'), dados('cursos')]);

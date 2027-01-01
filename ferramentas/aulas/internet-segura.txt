@@ -1,0 +1,56 @@
+# Internet segura|informatica|Proteger contas, reconhecer golpes e cuidar dos seus dados.
+== Criar senhas fortes e diferentes para cada conta
+Senha fraca é porta aberta. Use senhas longas, com palavras diferentes, números e sinais, e nunca repita a mesma senha em vários sites. Se um site vazar, o golpista testa a mesma senha no seu e-mail, no banco e nas redes sociais.
+Evite nome de filho, data de nascimento, time do coração e sequência do teclado, como 123456. Uma frase que só você conhece funciona bem, com alguns números e sinais no meio.
+* Uma senha diferente para cada conta importante
+* Frase longa é mais fácil de lembrar que código curto
+* Não anote a senha em papel colado no monitor
+* Troque a senha se desconfiar de vazamento
+> Exemplo: em vez de maria2020, use uma frase como CasaAzul!7Cafe. Ela é longa, mistura tipos de caracteres e não traz dado pessoal fácil de adivinhar. Crie a sua: senha mostrada como exemplo não serve mais.
+? Qual senha é mais segura?|Uma frase longa, só sua, com números e sinais|O nome do filho com o ano de nascimento|123456, porque é fácil de lembrar todo dia|A mesma senha forte em todas as contas|Senha longa e diferente protege cada conta.
+? Por que não repetir a mesma senha em vários sites?|Se um site vazar, o golpista entra nos outros também|Porque o celular fica mais lento com senha igual|Porque os sites apagam a conta de quem repete|Porque senha repetida vence mais rápido no sistema|Um vazamento não pode abrir todas as suas contas.
+? Você desconfia que sua senha vazou. O que fazer?|Trocar a senha na hora, em todos os lugares onde usou|Esperar para ver se alguém entra na sua conta|Trocar só a foto do perfil e manter a senha|Anotar a senha nova no papel colado no monitor|Trocar rápido corta o acesso de quem pegou a senha.
+== Ativar a verificação em duas etapas nas contas
+A verificação em duas etapas é uma segunda trava na porta da conta. Depois da senha, o site pede um código ou uma confirmação no celular. Mesmo que o golpista descubra sua senha, ele trava nessa segunda etapa.
+Ative primeiro nas contas mais importantes: e-mail, banco, gov.br e aplicativo de mensagens. O e-mail merece atenção redobrada, porque é por ele que muita gente recupera a senha de outros serviços.
+* Prefira aplicativo gerador de código, quando houver
+* Guarde os códigos de reserva em lugar seguro
+* Nunca passe código de verificação para ninguém
+* Negue pedido de acesso que você não fez
+> Exemplo: chega um código no seu celular sem você ter tentado entrar. Não passe esse código a quem ligar pedindo. É sinal de que alguém tem sua senha e está tentando entrar.
+? Para que serve a verificação em duas etapas?|É uma segunda trava, além da senha, na conta|Serve para deixar a senha mais curta e simples|Serve para recuperar fotos apagadas do celular|Serve para o site lembrar seu nome de usuário|Mesmo com a senha, o golpista trava na segunda etapa.
+? Quais contas devem receber a segunda etapa primeiro?|E-mail, banco, gov.br e aplicativo de mensagens|Só as contas de jogo e de música que você usa|Nenhuma, porque a senha sozinha já resolve tudo|Apenas contas que você quase nunca acessa|Conta importante é a que o golpista mais quer.
+? Chegou um código que você não pediu. O que fazer?|Não passar o código a ninguém e trocar a senha|Passar o código a quem ligar, para resolver logo|Digitar o código no link que veio na mensagem|Ignorar e continuar usando a mesma senha antiga|Código não pedido é sinal de tentativa de invasão.
+== Reconhecer mensagens falsas e links de golpe
+Golpe por mensagem quase sempre usa pressa e medo: conta bloqueada, prêmio vencendo, filho pedindo dinheiro. Antes de clicar, pare e confira quem enviou, o endereço do link e se a história faz sentido.
+Empresa séria não pede senha nem código por mensagem. Se a mensagem diz ser do banco, feche a conversa e ligue você mesmo para o número oficial, no cartão ou no aplicativo que você já usa.
+* Desconfie de urgência e de ameaça de bloqueio
+* Confira o endereço do site letra por letra
+* Não baixe arquivo que você não esperava
+* Confirme o pedido por outro canal conhecido
+> Exemplo: um número novo diz ser seu filho e pede um Pix urgente. Ligue para o número antigo dele antes de enviar qualquer valor. Golpista usa foto e nome copiados.
+? Qual sinal indica mensagem de golpe?|Pressa, medo e pedido de senha ou de código|Mensagem com seu nome escrito corretamente|Recado enviado em horário comercial normal|Aviso que aparece dentro do aplicativo oficial|Urgência e medo são as armas do golpista.
+? A mensagem diz ser do banco e pede seu código. O que fazer?|Fechar a conversa e ligar você mesmo ao banco|Passar o código, porque o banco precisa confirmar|Clicar no link e digitar a senha para desbloquear|Responder pedindo mais detalhes do bloqueio|Banco sério não pede senha nem código por mensagem.
+? Um número novo diz ser seu filho e pede Pix urgente. O que fazer?|Ligar para o número antigo dele e confirmar|Enviar rápido, porque filho não espera resposta|Pedir a foto dele para confirmar a identidade|Enviar metade do valor para testar se é ele|Confirmar por outro canal desfaz o golpe do falso filho.
+== Cuidar do que você publica e compartilha
+Tudo que você publica pode ser usado contra você. Foto de documento, endereço, rotina da casa vazia e nome da escola dos filhos ajudam golpista a montar história convincente e a adivinhar senhas.
+Antes de postar, pense se aquela informação precisa estar pública. Ajuste quem pode ver suas publicações e revise os aplicativos que têm acesso às suas contas. Aplicativo esquecido continua com a porta aberta.
+* Nunca publique foto de documento ou de cartão
+* Evite anunciar viagem com a casa vazia
+* Revise quem pode ver suas publicações
+* Retire acesso de aplicativo que não usa mais
+> Exemplo: foto do cartão de embarque mostra nome, voo e código de reserva. Com isso, outra pessoa pode mexer na sua passagem. Não publique essa foto, nem depois da viagem.
+? O que nunca deve ser publicado na rede social?|Foto de documento, de cartão ou de embarque|Foto da família em um passeio no parque|Receita de bolo que você fez no domingo|Foto do jardim depois da chuva da tarde|Documento publicado vira ferramenta de golpe.
+? Por que revisar aplicativos com acesso à conta?|Aplicativo esquecido continua com acesso aberto|Porque aplicativo antigo deixa o celular bonito|Para o site mostrar mais anúncios para você|Porque revisar apaga suas fotos automaticamente|Retirar acesso velho fecha portas esquecidas.
+? Você vai viajar e a casa ficará vazia. O que fazer?|Evitar anunciar a viagem antes de voltar|Postar o roteiro completo com datas e horários|Marcar o endereço da casa na publicação|Avisar nos comentários que ninguém ficou em casa|Rotina publicada ajuda quem quer invadir ou enganar.
+== Agir rápido se cair em golpe ou perder o celular
+Se caiu em golpe, velocidade vale mais que vergonha. Avise o banco na hora pelo canal oficial, peça o bloqueio e anote horário, valor e nome de quem recebeu. Depois registre boletim de ocorrência e troque as senhas das contas importantes.
+Se perdeu o celular, bloqueie a linha com a operadora, use a busca do aparelho para bloquear a tela e saia das contas em outros dispositivos, quando o serviço permitir. Avise família e amigos, porque o golpista pode pedir dinheiro se passando por você.
+* Banco primeiro, pelo número oficial do cartão
+* Anote horário, valor e quem recebeu o dinheiro
+* Troque senhas do e-mail e do banco
+* Avise contatos para não caírem no mesmo golpe
+> Exemplo: você fez Pix para um falso vendedor. Ligue ao banco no mesmo minuto e peça a contestação. Quanto antes o aviso, maior a chance de travar o valor.
+? Você fez Pix para um golpista. Qual é o primeiro passo?|Avisar o banco na hora, pelo canal oficial|Esperar o dia seguinte para ver se o valor volta|Mandar mensagem ao golpista pedindo o dinheiro|Apagar a conversa para não passar vergonha|Quanto antes o banco souber, maior a chance de travar.
+? O que anotar depois de cair em golpe?|Horário, valor e nome de quem recebeu|Somente o nome do aplicativo usado na conversa|Apenas a senha nova que você vai criar depois|Nada, porque anotar não ajuda em nenhum caso|Anotação clara ajuda banco e polícia a agir.
+? Perdeu o celular na rua. O que fazer?|Bloquear linha e tela, trocar senhas e avisar contatos|Esperar alguém devolver e manter tudo como está|Comprar outro aparelho e usar as mesmas senhas|Publicar o número novo sem bloquear o antigo|Bloquear rápido impede o uso das suas contas.

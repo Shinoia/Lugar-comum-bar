@@ -1,0 +1,54 @@
+# Atendimento ao cliente|administracao|Ouvir, explicar, resolver e cuidar bem do cliente.
+== Receber bem e ouvir de verdade
+Atender bem começa antes da resposta. Receba a pessoa com calma, diga seu nome e pergunte como pode ajudar. Depois ouça até o fim, sem cortar a fala nem completar a frase dela. Anote nome, pedido e o ponto principal do problema, com palavras simples.
+Se algo ficar confuso, faça uma pergunta curta de cada vez. No fim, repita o resumo do que entendeu e peça a confirmação. Quem ouve bem erra menos, porque não responde outra coisa nem faz a pessoa contar tudo de novo.
+Frases prontas para dizer ao cliente:
+* Bom dia, meu nome é Ana. Como posso ajudar?
+* Vou anotar para não perder nenhum detalhe.
+* Se entendi bem, o problema é a cobrança deste mês, certo?
+> Exemplo: a cliente diz que a conta veio alta. Você ouve, anota o mês e confirma o que ela quer entender. Só depois você verifica os valores.
+? Qual é o melhor começo de um atendimento?|Cumprimentar, dizer seu nome e perguntar como ajudar|Pedir logo o CPF e todos os dados para abrir a tela|Explicar as regras da empresa antes de ouvir o pedido|Oferecer outro produto enquanto a pessoa ainda fala|Receber bem e se apresentar abre a conversa com respeito.
+? Para que serve repetir o resumo do pedido?|Para confirmar se você entendeu o pedido certo|Para mostrar que a pessoa se explicou mal|Para encerrar mais rápido e chamar o próximo|Para ganhar tempo sem registrar nada ainda|O resumo confirmado evita responder outra coisa.
+? A cliente reclama da conta alta. O que fazer primeiro?|Ouvir, anotar o mês e confirmar o que ela quer|Dizer que o valor está certo e só depois conferir|Pedir que ela ligue de novo com a conta na mão|Explicar todos os planos antes de olhar a conta dela|Ouvir e anotar vem antes de verificar valores.
+== Explicar com clareza, sem esconder nada
+Explicar bem é falar de um jeito que a pessoa entenda na primeira vez. Use frases curtas, palavras do dia a dia e um passo de cada vez. Se usar uma palavra difícil, explique logo em seguida, sem fazer a pessoa se sentir menor.
+Antes de fechar qualquer venda ou acordo, deixe claros preço total, prazo, forma de pagamento e riscos. Informação escondida vira reclamação depois e quebra a confiança na empresa.
+|O que explicar|Exemplo claro
+|Preço|O total é 80 reais, já com a taxa
+|Prazo|Chega em até 5 dias úteis
+|Risco|Não pode usar com a mão molhada
+> Exemplo: em vez de dizer que há carência, diga que o serviço só começa a valer depois de 30 dias. A pessoa entende e decide sem surpresa.
+Antes de encerrar, pergunte se ficou alguma dúvida. Se a pessoa não entendeu, explique de outro jeito, com um exemplo da vida dela.
+? Qual frase explica melhor um prazo de espera?|O serviço começa a valer depois de 30 dias|Há uma carência prevista nas condições gerais|O prazo segue o regulamento interno da empresa|Você aguarda o período que for necessário|Frase curta e direta é entendida na primeira vez.
+? O que precisa ficar claro antes de fechar a venda?|Preço total, prazo, pagamento e riscos do uso|Somente o valor da primeira parcela mensal|Apenas o nome do produto e a cor escolhida|Só as vantagens, para não assustar o cliente|Esconder custo ou risco vira reclamação depois.
+? A pessoa não entendeu sua explicação. O que fazer?|Explicar de outro jeito, com um exemplo simples|Repetir as mesmas palavras em voz mais alta|Mandar a pessoa ler o contrato inteiro sozinha|Seguir o roteiro e encerrar no tempo previsto|Mudar o jeito de explicar ajuda a entender.
+== Resolver a reclamação sem briga
+Reclamação não é ataque pessoal. A pessoa quer ser ouvida e quer uma solução. Mantenha a calma, agradeça o aviso e registre o problema com data, pedido e o que já foi tentado. Passe o número de protocolo, para ela acompanhar o caso sem contar tudo de novo.
+Nos serviços regulados pelo governo federal, o Decreto nº 13.135, de 2026, trata do SAC. A demanda comum deve ser respondida em até 7 dias corridos, contados do registro, com resposta clara e sobre todos os pontos. Cobrança indevida e serviço não solicitado têm regra mais rápida: suspensão imediata e conclusão em no máximo 48 horas.
+Frases prontas para dizer ao cliente:
+* Vou registrar agora e já passo o número de protocolo.
+* Como é cobrança indevida, peço a suspensão já e a conclusão em até 48 horas.
+* Você não precisa repetir tudo se ligar de novo.
+> Exemplo: o cliente cancelou e a cobrança voltou. Você registra, pede a suspensão imediata da cobrança e informa o prazo de 48 horas, sem prometer o que não pode cumprir.
+? Cliente diz que cancelou e a cobrança voltou. Qual é o prazo?|Suspensão imediata e conclusão em até 48 horas|Resposta em até 7 dias corridos, como os demais casos|Resposta em até 10 dias, como no Consumidor.gov.br|Espera até a próxima fatura para ver se cobra de novo|Cobrança indevida tem prazo próprio, mais curto que 7 dias.
+? Para que serve o número de protocolo?|Para acompanhar o caso sem repetir toda a história|Para encerrar o atendimento sem responder o mérito|Para o cliente provar que ligou, se a empresa negar|Para transferir a pessoa a outro setor sem registro|O protocolo permite acompanhar a demanda registrada.
+? Qual erro deve ser evitado ao receber a reclamação?|Pedir que a pessoa repita tudo a cada novo contato|Registrar data, pedido e o que já foi tentado antes|Passar o protocolo e informar o prazo da resposta|Agradecer o aviso e manter a calma na conversa|Repetir a demanda cansa o cliente e atrasa a solução.
+== Cuidar dos dados e de cada pessoa
+No atendimento, você pede dados como nome, telefone e endereço. Peça só o que for preciso para resolver o pedido e diga para que cada dado serve. Cada dado a mais é um risco a mais para a pessoa e para a empresa.
+Guarde os registros no lugar certo, não fale dados de um cliente para outro e confira o nome antes de enviar qualquer mensagem. Papel com dados não fica sobre a mesa, e tela com cadastro não fica aberta para a fila ver.
+Cuidar também é incluir. Não presuma o que a pessoa com deficiência precisa e não fale devagar com todo mundo por padrão. Pergunte como ela prefere ser atendida e ofereça o formato ou canal que ela consegue usar, como texto, letra grande, Libras ou outro canal acessível.
+> Exemplo: para trocar um produto, você precisa do nome e do comprovante da compra. Não precisa pedir senha do banco nem foto de documento sem motivo.
+? Para trocar um produto, qual pedido de dado é correto?|Nome e comprovante da compra feita na loja|Senha do banco para confirmar a identidade|Foto de todos os documentos, por segurança|Endereço de parentes para contato de reserva|Peça só o dado preciso para resolver o pedido.
+? Como atender bem uma pessoa com deficiência?|Perguntar como ela prefere ser atendida e oferecer o formato acessível|Falar devagar e alto com toda pessoa com deficiência|Pedir que ela traga alguém para ouvir e responder por ela|Entregar o mesmo papel pequeno para todo mundo, sem exceção|A preferência é da pessoa, não uma regra única do atendente.
+? Qual cuidado protege os dados do cliente?|Conferir o nome antes de enviar a mensagem|Deixar a tela do cadastro aberta para a fila|Anotar a senha do cliente no papel do balcão|Comentar o caso dele com o próximo da fila|Conferir antes de enviar evita mandar dado a outra pessoa.
+== Fechar bem e aprender com cada caso
+Fechar bem é deixar tudo combinado e claro. Antes de encerrar, repita o que foi resolvido, o que ainda falta, quem vai fazer e até quando. Pergunte se a pessoa precisa de mais alguma coisa e só então se despeça.
+Frases prontas para dizer ao cliente:
+* Ficou assim: eu cancelo hoje e você recebe o comprovante por mensagem.
+* Se não chegar até sexta, ligue e passe este protocolo.
+* Posso ajudar em mais alguma coisa?
+> Exemplo: a cliente comprou pelo telefone e quer desistir no dia seguinte. Você registra o pedido, passa o protocolo e explica como o valor volta, sem tentar prender a cliente na conversa com ofertas.
+Depois do atendimento, anote o tipo de problema. Se o mesmo erro se repete, avise a equipe e sugira a correção na origem. Atendimento bom não é só resolver um caso, é fazer o próximo caso nem acontecer.
+? Qual é um bom fechamento de atendimento?|Repetir o combinado, o prazo e quem vai fazer|Encerrar rápido antes que surja outra pergunta|Prometer um prazo menor para a pessoa sair contente|Pedir que ela ligue na semana que vem para saber|Fechar bem deixa tudo combinado e claro.
+? A cliente quer desistir da compra por telefone. O que fazer?|Registrar, passar o protocolo e explicar a devolução|Oferecer desconto atrás de desconto para ela ficar|Dizer que desistência só vale na loja física|Pedir que ela aguarde a próxima fatura para decidir|Registrar e explicar o caminho respeita a decisão dela.
+? Para que anotar o tipo de problema depois do caso?|Para corrigir a origem e evitar o próximo caso igual|Para culpar o colega que atendeu antes de você|Para encher o relatório que ninguém vai ler depois|Para ter argumento se o cliente reclamar de novo|Anotar o padrão ajuda a equipe a corrigir a causa.
